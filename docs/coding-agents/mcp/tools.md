@@ -381,7 +381,7 @@ Other tools have their own:
 
 The server also offers prompts: ready-made requests that start a whole
 workflow. Most agents list them as slash commands; in Claude Code they appear
-as `/mcp__anvil__<name>`, for example.
+as `/mcp__driverforge__<name>`, for example.
 
 | Prompt           | Arguments                                                          | What it does                                                                                                     |
 | ---------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |

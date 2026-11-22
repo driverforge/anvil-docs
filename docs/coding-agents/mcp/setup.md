@@ -24,7 +24,7 @@ the projects and data your Driverforge account can see, and nothing more.
 ### Claude Code
 
 ```bash
-claude mcp add --transport http anvil https://mcp.driverforge.com/mcp
+claude mcp add --transport http driverforge https://mcp.driverforge.com/mcp
 ```
 
 Add `--scope user` to make it available in every project rather than only the
@@ -33,22 +33,22 @@ current one.
 ### Codex
 
 ```bash
-codex mcp add anvil --url https://mcp.driverforge.com/mcp
+codex mcp add driverforge --url https://mcp.driverforge.com/mcp
 ```
 
 Or add it to `~/.codex/config.toml` yourself:
 
 ```toml
-[mcp_servers.anvil]
+[mcp_servers.driverforge]
 url = "https://mcp.driverforge.com/mcp"
 ```
 
-Then sign in with `codex mcp login anvil`.
+Then sign in with `codex mcp login driverforge`.
 
 ### Gemini CLI
 
 ```bash
-gemini mcp add --transport http anvil https://mcp.driverforge.com/mcp
+gemini mcp add --transport http driverforge https://mcp.driverforge.com/mcp
 ```
 
 This adds it to the current project's `.gemini/settings.json`. Add
@@ -59,14 +59,14 @@ servers:
 ```json
 {
   "mcpServers": {
-    "anvil": {
+    "driverforge": {
       "httpUrl": "https://mcp.driverforge.com/mcp"
     }
   }
 }
 ```
 
-In a session, run `/mcp auth anvil` to sign in.
+In a session, run `/mcp auth driverforge` to sign in.
 
 ### Cursor
 
@@ -76,7 +76,7 @@ Add the server to `.cursor/mcp.json` in your project, or to
 ```json
 {
   "mcpServers": {
-    "anvil": {
+    "driverforge": {
       "url": "https://mcp.driverforge.com/mcp"
     }
   }
@@ -91,7 +91,7 @@ Add the server to `.vscode/mcp.json` in your workspace. VS Code uses a
 ```json
 {
   "servers": {
-    "anvil": {
+    "driverforge": {
       "type": "http",
       "url": "https://mcp.driverforge.com/mcp"
     }
@@ -103,7 +103,7 @@ To add it to your user profile instead, so it's available in every
 workspace:
 
 ```bash
-code --add-mcp '{"name":"anvil","type":"http","url":"https://mcp.driverforge.com/mcp"}'
+code --add-mcp '{"name":"driverforge","type":"http","url":"https://mcp.driverforge.com/mcp"}'
 ```
 
 ### Other agents
@@ -114,7 +114,7 @@ server URL:
 ```json
 {
   "mcpServers": {
-    "anvil": {
+    "driverforge": {
       "url": "https://mcp.driverforge.com/mcp"
     }
   }
@@ -138,7 +138,7 @@ server's sign-in endpoints themselves. The first time the agent connects, it
 opens your browser at the Driverforge sign-in page. Sign in, approve access, and
 the browser hands control back to the agent.
 
-In Claude Code, run `/mcp`, choose **anvil** and select **Authenticate** if the
+In Claude Code, run `/mcp`, choose **driverforge** and select **Authenticate** if the
 browser doesn't open on its own.
 
 ### With the `authenticate` tool
