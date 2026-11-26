@@ -218,8 +218,9 @@ Every command uses the same exit statuses, in agent mode or not:
 The [available skills](/coding-agents/skills/available) ship inside the
 `driverforge` CLI, so the version you install always matches the CLI they
 describe. Skills follow the [Agent Skills](https://agentskills.io)
-specification, so one install works with any agent that supports it, including
-Claude Code, Codex and Gemini CLI.
+specification. Codex, Cursor and Gemini CLI read them from `.agents/skills/`;
+Claude Code reads only `.claude/skills/`, so the install links them there too.
+See [Claude Code](#claude-code).
 
 Install them for the current project:
 
@@ -238,11 +239,34 @@ writes to `~/.agents/skills/`:
 driverforge skills install --global
 ```
 
-| Option     | Description                                                          |
-| ---------- | -------------------------------------------------------------------- |
-| `--global` | Install for the current user, in `~/.agents/skills/`                 |
-| `--path`   | Install to this directory, relative to the current working directory |
-| `--force`  | Replace a directory of the same name that `driverforge` didn't write |
+| Option     | Description                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `--global` | Install for the current user, in `~/.agents/skills/`                                                         |
+| `--path`   | Install to this directory, relative to the current working directory. Never linked for Claude Code           |
+| `--force`  | Replace a directory of the same name that `driverforge` didn't write, or whatever is at the Claude Code link |
+
+### Claude Code
+
+`.agents/skills/` holds the only copy of each skill. If a `.claude` directory
+exists at the install root (the Git repository root, or `~` with `--global`),
+the install also links each skill into it:
+
+```text
+.claude/skills/<name>  ->  ../../.agents/skills/<name>
+```
+
+The output says `✓ Linked .claude/skills/<name> for Claude Code` when it
+creates or changes a link. An existing correct link is left as it is.
+
+- **`.claude` is never created.** If it's missing there is no link and no
+  error, so create `.claude` before you run the install if you use Claude Code.
+- **`--path` never links.** Only the default and `--global` installs do.
+- **Something else at the link path** fails with `skill_conflict`. Run again
+  with `--force` to replace it with the link.
+
+In JSON output each entry in `skills` gains `"linked": ".claude/skills/<name>"`
+when a link applies, including when it already existed. The field is left out
+when none does.
 
 ## Keeping skills up to date
 
@@ -263,6 +287,12 @@ or `unchanged`.
 | `--path`   | Update only the skills in this directory      |
 
 Name a skill to update only that one: `driverforge skills update anvil-driver-dev-cycle`.
+
+Updating also keeps the [Claude Code link](#claude-code) in place: if `.claude`
+exists and a skill's link is missing, `update` creates it, and a correct link
+needs nothing. Something else at the link path produces a warning and is
+skipped; `update` never fails on it and never replaces it. The JSON result
+carries `linked` on each skill as it does for `install`.
 
 If no skills installed by `driverforge` are found, the command fails with
 `skill_not_installed` and lists the directories it searched.
