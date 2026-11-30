@@ -31,7 +31,9 @@ Capture is only active when the [Anvil Agent](/agent/overview) is present on the
 - **Agent found.** Anything captured during startup is delivered, and live streaming begins.
 - **No agent.** Startup capture is discarded and the SDK goes inert. Handler calls pass straight through to your code with no capture, no queuing, and no network activity, which is what makes it safe to [ship the same build everywhere](/sdk/installation#shipping-your-driver).
 
-Events that fire before discovery completes are buffered in memory, capped at 500 (oldest dropped first). If the agent is installed after your driver loads, the SDK detects it and starts capturing from that moment on.
+Events that fire before discovery completes are buffered in memory, capped at 500 (oldest dropped first).
+
+The SDK checks once per driver load. If you install the Anvil Agent after your driver has loaded, reload or redeploy the driver and capture starts from then on. Listening for an agent that arrives later would mean defining a handler on every controller without one, and on those controllers the SDK leaves your driver's globals exactly as you defined them.
 
 ## What You See
 

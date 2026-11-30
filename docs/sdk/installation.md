@@ -154,6 +154,7 @@ There's no need for a separate release build without Anvil. Ship the driver you 
 
 ### No events in Anvil
 
+- If you installed the Anvil Agent after your driver, reload or redeploy the driver: the SDK looks for the agent only when the driver loads
 - Verify the agent's **Authentication status** property shows you're logged in
 - Confirm the project token matches the project you are watching
 - Check the controller log for a warning about a redefined handler (see [load order](#load-order-define-handlers-first))
