@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'platform/organizations', label: 'Managing your organization' },
         'platform/members',
         'platform/account',
+        'platform/authorizing-apps',
         'platform/devices',
         {
           type: 'category',
