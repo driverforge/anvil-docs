@@ -28,25 +28,26 @@ variables:
 
 .install-driverforge:
   image: alpine:3.20
-  # Cache the binary per version so repeat pipelines don't re-download.
+  # Cache the binary per version so repeat pipelines don't re-download. Keep it
+  # out of .driverforge/: a restored cache would overwrite the committed config.json.
   cache:
     key: driverforge-$DRIVERFORGE_VERSION
     paths:
-      - .driverforge/
+      - .cache/driverforge-cli/
   before_script:
     - apk add --no-cache curl
     - |
-      if [ ! -x .driverforge/driverforge ]; then
+      if [ ! -x .cache/driverforge-cli/driverforge ]; then
         base="https://releases.driverforge.com/driverforge-releases/driverforge-cli/v${DRIVERFORGE_VERSION}"
         archive="driverforge_${DRIVERFORGE_VERSION}_linux_amd64.tar.gz"
-        mkdir -p .driverforge
-        curl -fsSL -o ".driverforge/${archive}" "${base}/${archive}"
-        curl -fsSL -o .driverforge/checksums.txt "${base}/checksums.txt"
-        (cd .driverforge && grep " ${archive}$" checksums.txt | sha256sum -c -)
-        tar -xzf ".driverforge/${archive}" -C .driverforge driverforge
-        rm ".driverforge/${archive}" .driverforge/checksums.txt
+        mkdir -p .cache/driverforge-cli
+        curl -fsSL -o ".cache/driverforge-cli/${archive}" "${base}/${archive}"
+        curl -fsSL -o .cache/driverforge-cli/checksums.txt "${base}/checksums.txt"
+        (cd .cache/driverforge-cli && grep " ${archive}$" checksums.txt | sha256sum -c -)
+        tar -xzf ".cache/driverforge-cli/${archive}" -C .cache/driverforge-cli driverforge
+        rm ".cache/driverforge-cli/${archive}" .cache/driverforge-cli/checksums.txt
       fi
-    - export PATH="$PWD/.driverforge:$PATH"
+    - export PATH="$PWD/.cache/driverforge-cli:$PATH"
     - driverforge --version
 
 build-driver:
@@ -61,6 +62,30 @@ build-driver:
 Every push builds the driver and collects the `.c4z` as a job artifact. The
 checksum line fails the job if the download doesn't match the published
 `checksums.txt`, exactly like the other integrations.
+
+## Fuzz the driver {#fuzz}
+
+[`driverforge fuzz`](/cli/fuzz) runs the driver dozens of times at random
+with its traffic broken on purpose. It needs Lua 5.1 and Harness on the runner, so
+give it its own job. A project created with
+`driverforge new --set ci=gitlab` already has one, with its unit tests, in
+`.gitlab-ci.yml`:
+
+```yaml
+fuzz-driver:
+  extends: .install-driverforge
+  script:
+    - apk add --no-cache lua5.1 lua5.1-dev luarocks5.1 build-base libzip-dev expat-dev openssl-dev git unzip
+    - driverforge harness install
+    - driverforge fuzz
+```
+
+Seeds are random on every run, as they are locally. A failure prints the seed
+that reproduces it, so a red job is a bug to replay with
+`driverforge fuzz --seed N`, not a flaky test. Proxy commands are sent only
+when the CLI is signed in; on a runner without sign-in, fuzzing still runs your
+`driver.xml` programming and breaks your driver's own traffic, and its output
+says no proxy commands were sent.
 
 ## Release builds on tags
 

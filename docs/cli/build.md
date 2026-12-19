@@ -43,7 +43,7 @@ the `squishy` build file live alongside it in `src/`.
 
 | Option                  | Description                                                                                                                                                                 |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--configuration`, `-c` | Build a named configuration: swaps `src/config.<name>.lua` in as `config.lua` for this build. Omit to build the default `config.lua` as-is                                 |
+| `--configuration`, `-c` | Build a named configuration: swaps `src/config.<name>.lua` in as `config.lua` for this build. Omit to build the default `config.lua` as-is                                  |
 | `--increment`, `-i`     | Bump the version per the project's [versioning scheme](/cli/versioning) before building. Requires an [initialised](/cli/init) project                                       |
 | `--version`             | Stamp an exact `<version>` for this build, persisted to `driver.xml` on success. Works without init; mutually exclusive with `--increment`                                  |
 | `--c4zproj`             | Path to the `.c4zproj` manifest (default `src/manifest.c4zproj`)                                                                                                            |
@@ -51,9 +51,11 @@ the `squishy` build file live alongside it in `src/`.
 | `--sourcemap`, `-s`     | Also emit a Lua source map (`dist/<driver>.lua.map`)                                                                                                                        |
 | `--unpack`, `-u`        | Also leave an unpacked copy of the package in `dist/`                                                                                                                       |
 | `--encrypt`             | Force script encryption on for this build (`--encrypt=false` forces it off). Default follows the configuration's entry in the project config, then `driver.xml`             |
-| `--no-suffix`           | Build a named configuration under the naked driver name: no `-<name>` artifact or `(name)` device-name suffix (`--no-suffix=false` forces suffixing back on)               |
+| `--no-suffix`           | Build a named configuration under the naked driver name: no `-<name>` artifact or `(name)` device-name suffix (`--no-suffix=false` forces suffixing back on)                |
 | `--allow-execute`       | Development build: append `C4:AllowExecute(true)` to the built driver script, enabling Director's Lua command window. Applied to the artifact only, never written to source |
-| `--warnings-as-errors`  | Fail the build (before packaging) when any warning fires. Recommended for CI, where a warned build must not produce an artifact; see [Warnings](#warnings)                 |
+| `--dry-run`             | Run the checks and the whole build without keeping anything: no artifact, no version bump. See [Dry run](#dry-run)                                                          |
+| `--no-checks`           | Skip the [driver checks](#driver-checks) the build runs                                                                                                                     |
+| `--warnings-as-errors`  | Fail the build (before packaging) when any warning fires. Recommended for CI, where a warned build must not produce an artifact; see [Warnings](#warnings)                  |
 
 Shipping is its own command now: [`driverforge sync`](/cli/sync) and [`driverforge deploy`](/cli/deploy) each build first, so there is no `build --sync` or `build --deploy`.
 
@@ -81,6 +83,57 @@ Only requires that resolve to a file under `src/` are checked: `<name>.lua`
 (dots in the module name act as path separators) or `<name>/init.lua`. A
 require with no matching local file, such as `require('openssl')`, is assumed
 to come from the controller's runtime and never warns.
+
+### Driver checks {#driver-checks}
+
+Every build, including the one [`sync`](/cli/sync), [`deploy`](/cli/deploy) and
+[`run`](/cli/run) start with, checks the driver: its
+[proxies](/cli/checks#proxies),
+[OS compatibility](/cli/checks#os-compatibility),
+[driver.xml](/cli/checks#driverxml) and [names](/cli/checks#names).
+They read the Lua without running it. The frame gets a `checks` row, and the
+findings are listed after it.
+
+An [error](/cli/checks#severity) fails the build before packaging, so a driver
+that would break on the controller never reaches it:
+
+```
+✗ src/driver.lua(54): error name_undefined: "dit" isn't defined here: no local in scope or global anywhere has that name, so it reads as nil
+```
+
+A warning doesn't: an action you've declared but not implemented yet, a
+proxy command not handled yet, or a call newer than your minimum OS.
+
+The proxy check uses rules Driverforge serves to signed-in accounts. Signed
+out or offline with none cached, the build warns and goes ahead without it.
+Fuzzing runs the driver and takes a while, so it is
+[`driverforge fuzz`](/cli/fuzz)'s; run it before you ship.
+[Exclusions and ignore comments](/cli/checks#ignoring-findings) skip
+findings, configured with `checks.exclude` in `.driverforge/config.json`.
+`--no-checks` skips the checks. [How Driverforge tests a driver](/cli/testing)
+shows where the checks fit with unit tests and fuzzing.
+
+Under a coding agent, or with `DRIVERFORGE_OUTPUT=json`, the findings are the
+build result's `checks`, with `issues` and `warnings`. A build that fails on
+them is a `validation_failed` error. See [Driver checks](/cli/checks) for
+every code.
+
+### Dry run {#dry-run}
+
+`driverforge build --dry-run` answers "would this build right now?". It runs
+the checks and the whole build in a temporary directory, then throws the
+result away: no `.c4z` in `dist/`, no version bump written to `driver.xml`
+(`--increment` and `--version` show the version it would stamp), and no
+postpackage commands. It fails wherever a real build would, including on what
+the checks can't see, such as a file the manifest lists that doesn't exist.
+
+Prepackage commands do run, because they can make files the build needs. Any
+side effect they have happens on a dry run too.
+
+Under a coding agent, a dry run's result has `"dry_run": true` and
+`"artifact": null`.
+
+### Failing on warnings
 
 Warnings are advisory by default: the build completes and packages the
 artifact. Pass `--warnings-as-errors` to fail the build before packaging when
@@ -184,6 +237,12 @@ Basic build:
 
 ```bash
 driverforge build
+```
+
+Check the driver would build, without writing anything:
+
+```bash
+driverforge build --dry-run
 ```
 
 Release build (swaps in `config.release.lua`) with a version bump and a source map:

@@ -112,7 +112,7 @@ first.
 | `query`               | Yes      | An API or command name, or a few specific words.                                                                     |
 | `source`              | No       | Search one guide only: `api`, `fundamentals`, `xml`, `introduction`, or a proxy guide such as `proxyprotocol-tstat`. |
 | `limit`               | No       | How many sections to return. Defaults to 8; at most 20.                                                              |
-| `controllerOsVersion` | No       | The oldest Control4 OS the driver supports, such as `3.3.1`: its `driver.xml` `<minimum_os_version>`.                |
+| `controllerOsVersion` | No       | The oldest Control4 OS the driver supports, such as `3.3.1`. See [The driver's oldest OS](#the-drivers-oldest-os).   |
 
 ### `get_control4_doc`
 
@@ -135,6 +135,53 @@ tools add a `requires_newer_os` warning naming each section that needs a newer
 OS. Your agent is told not to use those unless the driver checks the OS
 version at runtime first. Version notes on single parameters or values stay in
 the section content.
+
+#### The driver's oldest OS
+
+Your agent takes `controllerOsVersion` from the `<minimum_os_version>` element
+in `driver.xml`. [`driverforge new`](/cli/new) and
+[`driverforge init`](/cli/init) ask for it and write it there. If the driver
+has none, the agent asks you.
+
+#### `minimum_os_version` in driver.xml
+
+Snap One's documentation doesn't describe `<minimum_os_version>`, so a search
+won't find it. It's a top-level element of `driver.xml`:
+
+```xml
+<devicedata>
+  …
+  <minimum_os_version>3.3.0</minimum_os_version>
+  …
+</devicedata>
+```
+
+It is enforced by the tools that install a driver, not by the controller:
+
+- **Composer** refuses to add the driver to a project, or to update an
+  installed copy, when the minimum is newer than the controller's OS.
+- **Director**, the controller's runtime, doesn't check it. A driver installed
+  some other way loads and runs on an older OS (seen on OS 4.3.2), and any
+  call that OS lacks fails at runtime.
+- **[`driverforge deploy`](/cli/deploy)** refuses like Composer, unless you
+  pass `--force` to test the driver on an older controller anyway.
+
+So the minimum stops a dealer installing the driver where it won't work, but it
+doesn't make an API newer than it safe to call. Guard those calls with a
+runtime check, or raise the minimum.
+
+[`driverforge build`](/cli/build) packages `driver.xml` as written, and
+[checks](/cli/checks#os-compatibility) the driver's DriverWorks calls
+against the minimum first.
+
+A driver can read its own minimum with
+[`C4:GetDriverConfigInfo`](https://snap-one.github.io/docs-driverworks-api/#miscellaneous-interface-getdriverconfiginfo),
+like any other `driver.xml` element. Call it from `OnDriverLateInit` or later,
+not `OnDriverInit`:
+
+```lua
+local minimum = C4:GetDriverConfigInfo("minimum_os_version")
+```
 
 ## Events
 

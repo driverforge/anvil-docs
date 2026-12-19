@@ -37,15 +37,17 @@ root.
 ## Placeholders
 
 Placeholders are replaced in file contents and in file and directory names.
-Every template gets these, derived from the name passed to `new`:
+Every template gets these, derived from the name passed to `new` (and, for
+`${cli_version}`, from the CLI itself):
 
-| Placeholder | `driverforge new My-Pool_pump` gives                   |
-| ----------- | ------------------------------------------------------ |
-| `${name}`   | `My-Pool_pump`, as typed                               |
-| `${slug}`   | `my-pool-pump`                                         |
-| `${id}`     | `my_pool_pump`, safe in Lua identifiers and file names |
-| `${title}`  | `My Pool Pump`                                         |
-| `${year}`   | the current year                                       |
+| Placeholder      | `driverforge new My-Pool_pump` gives                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| `${name}`        | `My-Pool_pump`, as typed                                                                          |
+| `${slug}`        | `my-pool-pump`                                                                                    |
+| `${id}`          | `my_pool_pump`, safe in Lua identifiers and file names                                            |
+| `${title}`       | `My Pool Pump`                                                                                    |
+| `${year}`        | the current year                                                                                  |
+| `${cli_version}` | the release of the CLI creating the project, such as `1.4.2`, or `latest` for a development build |
 
 ```lua
 -- ${title}, copyright ${year} Acme
@@ -54,6 +56,15 @@ ${id} = {}
 function OnDriverInit(strDIR)
   print("${title} starting")
 end
+```
+
+`${cli_version}` lets a CI config install the CLI that created the project, so
+a later release can't change its build unannounced:
+
+```yaml
+- uses: driverforge/driverforge-github-action@v1
+  with:
+    version: '${cli_version}'
 ```
 
 Write `$${` for a literal `${`.
@@ -99,7 +110,7 @@ one must be passed with `--set`. An optional variable with no default is
 empty.
 
 Variable names are letters, digits and underscores, and can't redeclare the
-built-ins (`name`, `slug`, `id`, `title`, `year`).
+built-ins (`name`, `slug`, `id`, `title`, `year`, `cli_version`).
 
 `template.json` itself isn't copied into the project.
 

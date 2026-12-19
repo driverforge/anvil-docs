@@ -94,4 +94,5 @@ To add the SDK to your driver by hand instead, follow
 - Learn about [automatic event capture](/sdk/automatic-capture)
 - See how to [capture timer and URL callback errors](/sdk/manual-capture)
 - Review the [API reference](/sdk/api-reference)
+- See [how Driverforge tests a driver](/cli/testing) before it reaches a controller: build's checks, your unit tests and fuzzing
 - Let a [coding agent](/coding-agents/overview) read your telemetry and work on the driver with you

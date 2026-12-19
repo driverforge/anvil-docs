@@ -45,6 +45,12 @@ For a walkthrough from an empty directory to telemetry in Anvil, see
    [placeholders](/cli/templates#placeholders) with values derived from the
    name you gave: `driverforge new my-pool-pump` gives `${slug}` =
    `my-pool-pump`, `${id}` = `my_pool_pump` and `${title}` = `My Pool Pump`.
+   The official template starts the driver with unit tests in `spec/` and a
+   CI pipeline that builds it, runs the tests and [fuzzes](/cli/fuzz) it on
+   every push, with the CLI pinned to the release that created it. It asks
+   which CI system you use: `github` (the default), `gitlab`, `buildkite`, or
+   `none` for any other; answer up front with `--set ci=gitlab`. For another
+   system, the [CI recipes](/cicd/overview) show the commands to run.
 3. **Runs `init`**, which embeds the latest Driverforge SDK, wraps
    `OnDriverInit`, and links or creates the Anvil project. A new project has
    nothing to review against, so `init` applies its changes straight away,

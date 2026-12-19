@@ -1,4 +1,4 @@
-import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
 // One sidebar per top-level navbar tab. The navbar (docusaurus.config.ts) maps
 // each tab to the matching sidebarId via `type: 'docSidebar'`, so choosing a tab
@@ -82,6 +82,8 @@ const sidebars: SidebarsConfig = {
     'cli/authentication',
     'cli/context',
     'cli/build-configuration',
+    'cli/testing',
+    'cli/checks',
     'cli/templates',
     'cli/versioning',
     'cli/source-maps',
@@ -102,14 +104,16 @@ const sidebars: SidebarsConfig = {
         'cli/doctor',
         'cli/errors',
         'cli/events',
+        'cli/fuzz',
         'cli/get',
+        'cli/harness',
         'cli/init',
         'cli/login',
         'cli/logout',
         'cli/logs',
         'cli/new',
         'cli/org',
-        {type: 'doc', id: 'cli/run', className: 'menu-coming-soon'},
+        { type: 'doc', id: 'cli/run', className: 'menu-coming-soon' },
         'cli/sync',
         'cli/upgrade',
         'cli/version',

@@ -59,6 +59,14 @@ driverforge deploy
 - [`driverforge build`](/cli/build): Bundle and package your driver
 - [Source maps](/cli/source-maps): Generate source maps for readable stack traces (`driverforge build -s`)
 
+**Test**
+
+- [How Driverforge tests a driver](/cli/testing): The checks, unit tests, fuzzing and the controller, and what each catches
+- [Driver checks](/cli/checks): What every build checks, and how to skip a finding
+- [`driverforge fuzz`](/cli/fuzz): Run your driver dozens of times at random with its traffic broken on purpose
+- [`driverforge harness install`](/cli/harness): Install Harness, which fuzzing and your unit tests run under
+- [`driverforge api-versions`](/cli/checks#api-versions): Print the DriverWorks API versions the OS check uses
+
 **Deploy**
 
 - [`driverforge deploy`](/cli/deploy): Build and deploy your driver to a controller (full reload)
@@ -101,7 +109,7 @@ These apply to every command:
 | `--verbose`, `-v`   | Verbose output                                                                                           |
 | `--project-dir`     | Driver project directory (default: current directory)                                                    |
 | `--no-tui`          | Disable the interactive TUI and print plain output (also applied automatically when piped or under `CI`) |
-| `--no-update-check` | Don't check for a newer `driverforge` release after the command runs                                           |
+| `--no-update-check` | Don't check for a newer `driverforge` release after the command runs                                     |
 | `--help`, `-h`      | Show help for the command                                                                                |
 
 Running under a coding agent? See [Coding agents](/cli/agents) for how the CLI
