@@ -78,12 +78,19 @@ documents, or a parameter its guide doesn't list, may be your own, so none of
 those is a finding. A `C4:SendToProxy` to a binding below 1000 sends a command
 over a connection rather than a notification, so it isn't checked.
 
-The command and notification rules are served to signed-in accounts and cached
-for an hour; when a refresh fails, the last rules fetched are used. With none
-(signed out, or offline with nothing cached) the build warns
-`proxy_rules_unavailable`, says why, and builds without the proxy check.
-Driverforge doesn't have rules for every proxy yet; the build says which
-proxies it couldn't check.
+The rules come from the **Control4 definitions**, generated from Snap One's
+published guides and released on their own, with no sign-in needed. One
+release covers every Control4 OS: it carries every message, whatever OS
+introduced it. `.driverforge/config.json` pins a release as
+`definitionsVersion`, which `driverforge init` sets to the latest, so a new
+release can't change what an unchanged commit's checks report;
+[`driverforge upgrade`](/cli/upgrade) offers newer ones. A project without a
+pin uses the latest. Each release is downloaded once and kept in your user
+cache directory.
+
+Offline with nothing cached, the build warns `proxy_rules_unavailable`, says
+why, and builds without the proxy check. The definitions don't have rules for
+every proxy yet; the build says which proxies it couldn't check.
 
 #### Supported proxies {#supported-proxies}
 

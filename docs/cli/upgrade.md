@@ -9,7 +9,8 @@ import TabItem from '@theme/TabItem';
 
 See, and interactively apply, everything upgradable in the current context:
 the `driverforge` CLI itself, the [Anvil Agent](/agent/overview) on the selected
-controller, and the [Driverforge SDK](/sdk/overview) embedded in the current project.
+controller, the [Driverforge SDK](/sdk/overview) embedded in the current project,
+and the Control4 definitions it pins.
 
 ## Usage
 
@@ -20,8 +21,8 @@ driverforge upgrade
 ## The picker
 
 `driverforge upgrade` shows one row per component: **driverforge CLI**,
-**Anvil Agent** (the [selected controller](/cli/device)), and **Driverforge SDK** (the
-current project). Each row shows current → latest versions and status. The CLI's version
+**Anvil Agent** (the [selected controller](/cli/device)), **Driverforge SDK** and
+**Control4 definitions** (the current project). Each row shows current → latest versions and status. The CLI's version
 check here is always live, never the daily cached answer behind the passive
 [update notice](/cli/upgrading#update-notices).
 
@@ -45,6 +46,12 @@ What confirming does, per row:
   (`src/vendor/driverforge-sdk.lua`, and `.driverforge/config.json` is bumped to
   match). With a dirty git tree, the update remains visible but cannot be
   selected: commit or stash your changes, then re-run.
+- **Control4 definitions**: pins the latest release in `.driverforge/config.json`
+  as `definitionsVersion`. The definitions are the proxy rules and DriverWorks
+  API versions the [driver checks](/cli/checks) and [fuzzing](/cli/fuzz) use.
+  Releases are dated, like `2026121501 (15 Dec 2026)`, and each one covers
+  every Control4 OS, so a new release isn't for a new OS: it's a correction or
+  a newly covered proxy. It can add warnings, which is why the project pins one.
 - **driverforge CLI**: verifies and replaces the installed binary when its
   location is writable. The new version runs on your next command. If it cannot
   update itself, the CLI provides the upgrade command for your installation.

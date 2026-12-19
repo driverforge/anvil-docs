@@ -78,10 +78,10 @@ packages under its names.
 
 Seeds are random on every run, as they are locally. A failure prints the seed
 that reproduces it, so a red job is a bug to replay with
-`driverforge fuzz --seed N`, not a flaky test. Proxy commands are sent only
-when the CLI is signed in; on a runner without sign-in, fuzzing still runs your
-`driver.xml` programming and breaks your driver's own traffic, and its output
-says no proxy commands were sent.
+`driverforge fuzz --seed N`, not a flaky test. The runner needs no
+sign-in: the proxy commands come from the Control4 definitions your project
+pins, downloaded once. To skip even that download, cache the user cache
+directory between jobs.
 
 ## Configuration
 
