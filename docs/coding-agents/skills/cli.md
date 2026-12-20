@@ -286,7 +286,7 @@ or `unchanged`.
 | `--global` | Update only the skills in `~/.agents/skills/` |
 | `--path`   | Update only the skills in this directory      |
 
-Name a skill to update only that one: `driverforge skills update anvil-driver-dev-cycle`.
+Name a skill to update only that one: `driverforge skills update c4-controller`.
 
 Updating also keeps the [Claude Code link](#claude-code) in place: if `.claude`
 exists and a skill's link is missing, `update` creates it, and a correct link

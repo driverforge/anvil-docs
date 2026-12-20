@@ -179,6 +179,11 @@ it with an `ignore-os` comment (see [Ignoring findings](#ignoring-findings)).
 
 **Skipped** until `driver.xml` declares a `<minimum_os_version>`.
 
+Without Control4 definitions, for example offline before any have been cached,
+the check still reports the driver's minimum OS, but doesn't check its
+DriverWorks calls against it. It warns `api_versions_unavailable` with the
+reason. See [`api-versions`](/cli/api-versions#where-the-table-comes-from).
+
 ### driver.xml {#driverxml}
 
 **What it catches:** `driver.xml` that's malformed, or that disagrees with
@@ -330,7 +335,7 @@ after the first line of code (`ignore_misplaced`).
 ## API versions {#api-versions}
 
 The OS check uses a table of the OS version each DriverWorks call was
-introduced in, built from the DriverWorks reference. `driverforge api-versions`
+introduced in, built from the DriverWorks reference. [`driverforge api-versions`](/cli/api-versions)
 prints it as JSON, for Harness and other tooling: `versions` maps calls such as
 `C4:SendToProxy` to a version, and `no_stated_version` lists documented calls
 whose pages give none.

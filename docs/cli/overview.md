@@ -65,7 +65,7 @@ driverforge deploy
 - [Driver checks](/cli/checks): What every build checks, and how to skip a finding
 - [`driverforge fuzz`](/cli/fuzz): Run your driver dozens of times at random with its traffic broken on purpose
 - [`driverforge harness install`](/cli/harness): Install Harness, which fuzzing and your unit tests run under
-- [`driverforge api-versions`](/cli/checks#api-versions): Print the DriverWorks API versions the OS check uses
+- [`driverforge api-versions`](/cli/api-versions): Print the DriverWorks API versions the OS check uses
 
 **Deploy**
 

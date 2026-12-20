@@ -97,6 +97,7 @@ const sidebars: SidebarsConfig = {
       label: 'Commands',
       collapsed: false,
       items: [
+        'cli/api-versions',
         'cli/build',
         'cli/completion',
         'cli/deploy',
@@ -114,7 +115,9 @@ const sidebars: SidebarsConfig = {
         'cli/new',
         'cli/org',
         { type: 'doc', id: 'cli/run', className: 'menu-coming-soon' },
+        'cli/skills',
         'cli/sync',
+        'cli/template',
         'cli/upgrade',
         'cli/version',
         'cli/whoami',

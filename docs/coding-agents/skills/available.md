@@ -11,7 +11,7 @@ and your agent loads each one when the task calls for it.
 
 ## Driver dev/test cycle {#driver-dev-test-cycle}
 
-Installed as `anvil-driver-dev-cycle`.
+Installed as `c4-controller`.
 
 With [agent mode](/coding-agents/skills/cli), a coding agent has every command
 it needs to work on a driver. What it doesn't have are the habits: it may read
