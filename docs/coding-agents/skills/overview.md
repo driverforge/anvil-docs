@@ -51,7 +51,9 @@ terminal. Use both.
 
 ## Next steps
 
+- [Available skills](/coding-agents/skills/available): the five skills, what
+  each one teaches, and the driver dev/test cycle in detail
+- [`driverforge skills`](/cli/skills): installing and updating skills, and
+  Claude Code
 - [Agents using the CLI](/coding-agents/skills/cli): agent mode, its output,
-  and installing skills
-- [Available skills](/coding-agents/skills/available): what each skill
-  teaches, including the driver dev/test cycle an agent runs on a driver
+  error codes and exit statuses

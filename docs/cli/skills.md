@@ -1,13 +1,22 @@
 ---
 sidebar_position: 24
-description: Install and update the agent skills that teach a coding agent the driverforge development cycle.
+description: Install and update the agent skills that teach a coding agent to develop, test and review Control4 drivers with driverforge.
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # skills
 
-Agent skills teach a coding agent the `driverforge` development cycle: deploy
-the driver, trigger it, then read its telemetry. They ship inside the CLI, so an
-installed skill describes the CLI that installed it.
+Teach your coding agent to work on Control4 drivers the way you would. A skill
+is a set of instructions the agent loads when the task calls for it: how to
+deploy a change and read what the driver reported, write unit tests, check the
+driver against its proxies, or review a pull request. Install them once, commit
+them, and every agent working on the driver follows the same routine.
+
+The skills ship inside the CLI, so an installed skill always describes the CLI
+that installed it. After you [upgrade the CLI](/cli/upgrading), run
+`driverforge skills update`.
 
 ## skills list
 
@@ -17,16 +26,16 @@ driverforge skills list
 
 Lists the skills this CLI ships:
 
-| Skill               | What it teaches                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------- |
-| `c4-controller`     | Develop, test and debug a driver by deploying it and reading its Anvil telemetry                        |
-| `c4-pr-review`      | Review one pull request: re-run the checks, read the change against the repo's rules, post findings     |
-| `c4-proxy-validate` | Check a driver against the spec of every proxy it presents and its oldest supported OS, then fuzz it    |
-| `c4-review-driver`  | Review a whole driver before release, with every finding labelled must-fix or nit                       |
-| `c4-unit-test`      | Write and run unit tests with busted and [Harness](/cli/harness), which answers C4 calls with mocked replies |
+| Skill                                                                   | Use it to                                                              |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`c4-controller`](/coding-agents/skills/available#c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry |
+| [`c4-unit-test`](/coding-agents/skills/available#c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls     |
+| [`c4-proxy-validate`](/coding-agents/skills/available#c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS |
+| [`c4-review-driver`](/coding-agents/skills/available#c4-review-driver)   | Review a whole driver before a release                                 |
+| [`c4-pr-review`](/coding-agents/skills/available#c4-pr-review)           | Review one pull request and post findings on it                        |
 
-[Available skills](/coding-agents/skills/available) covers the driver
-development cycle that `c4-controller` teaches in depth.
+[Available skills](/coding-agents/skills/available) covers what each one
+teaches.
 
 ## skills install
 
@@ -41,15 +50,15 @@ repository. Codex, GitHub Copilot, Gemini CLI, OpenCode and Cursor read skills
 from there. Commit the directory, and everyone working on the driver gets the
 same skills.
 
-| Option     | Description                                                                          |
-| ---------- | ------------------------------------------------------------------------------------ |
-| `--global` | Install for the current user, into `~/.agents/skills`, for every project            |
-| `--path`   | Install into this directory instead                                                  |
-| `--force`  | Replace a directory of the same name that `driverforge` didn't write                 |
+| Option     | Description                                                          |
+| ---------- | -------------------------------------------------------------------- |
+| `--global` | Install for the current user, into `~/.agents/skills`, for every project |
+| `--path`   | Install into this directory instead, relative to the current directory |
+| `--force`  | Replace a directory of the same name that `driverforge` didn't write, or whatever is at the Claude Code link |
 
 Installing again replaces a copy `driverforge` wrote earlier. A directory of the
-same name that `driverforge` didn't write is left alone unless you pass
-`--force`.
+same name that `driverforge` didn't write is left alone, and the install fails
+with `skill_conflict`, unless you pass `--force`.
 
 ### Claude Code
 
@@ -61,8 +70,11 @@ skill is also linked there, with a relative symlink to its `.agents` copy:
 .claude/skills/<name>  ->  ../../.agents/skills/<name>
 ```
 
-`driverforge` never creates `.claude`, so create it first if you use Claude
-Code. `--path` installs aren't linked.
+- **`.claude` is never created.** If you use Claude Code, create `.claude`
+  before you install.
+- **`--path` installs aren't linked.**
+- **Something else at the link path** fails the install with `skill_conflict`.
+  Pass `--force` to replace it with the link.
 
 ## skills update
 
@@ -70,20 +82,73 @@ Code. `--path` installs aren't linked.
 driverforge skills update [skill...] [options]
 ```
 
-Run it after you [upgrade the CLI](/cli/upgrading). It updates the skills
-`driverforge` installed, or only the ones you name, to the versions the CLI now
-ships.
+Updates the skills `driverforge` installed, or only the ones you name, to the
+versions this CLI ships. Run it after every CLI upgrade.
 
 With no option it updates both standard locations: `.agents/skills` at the root
 of the current Git repository, and `~/.agents/skills`.
 
-| Option     | Description                                   |
-| ---------- | --------------------------------------------- |
-| `--global` | Update only the skills in `~/.agents/skills`  |
-| `--path`   | Update only the skills in this directory      |
+| Option     | Description                                  |
+| ---------- | -------------------------------------------- |
+| `--global` | Update only the skills in `~/.agents/skills` |
+| `--path`   | Update only the skills in this directory     |
 
-`update` keeps the [Claude Code](#claude-code) links in `.claude/skills` in
-place.
+`update` keeps the [Claude Code](#claude-code) links in place: a missing link is
+created where `.claude` exists. Something else at a link path gets a warning and
+is left alone; `update` never replaces it.
+
+A skill the CLI has since renamed is replaced by its successor, and a copy you
+had edited is saved beside it first. With no `driverforge`-installed skills in
+the directories it searched, `update` fails with `skill_not_installed`.
+
+## Output
+
+<Tabs groupId="output">
+<TabItem value="interactive" label="Interactive">
+
+```text
+✓ Installed c4-controller to /home/me/pool-pump/.agents/skills/c4-controller
+✓ Linked .claude/skills/c4-controller for Claude Code
+– c4-unit-test is up to date in /home/me/pool-pump/.agents/skills/c4-unit-test
+```
+
+</TabItem>
+<TabItem value="structured" label="Structured">
+
+`install` and `update` return one entry per skill. `action` is `installed`,
+`updated`, `unchanged` or `replaced`. `linked` is the Claude Code link, present
+whenever one applies, including when it already existed. `replaces` names a
+renamed skill this one replaced.
+
+stdout:
+
+```json
+{
+  "cli_version": "1.3.0",
+  "dir": "/home/me/pool-pump/.agents/skills",
+  "skills": [
+    {
+      "name": "c4-controller",
+      "path": "/home/me/pool-pump/.agents/skills/c4-controller",
+      "action": "installed",
+      "files": 10,
+      "linked": ".claude/skills/c4-controller"
+    }
+  ]
+}
+```
+
+`skills list` returns `cli_version` and `skills`, each with its `name` and
+`description`.
+
+</TabItem>
+</Tabs>
+
+| Error code            | Meaning                                                                         |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `skill_not_found`     | No skill of that name ships with this CLI. `skills list` shows the ones that do |
+| `skill_conflict`      | Something `driverforge` didn't write is in the way. See `--force`              |
+| `skill_not_installed` | `update` found no skills installed by `driverforge`                             |
 
 ## Examples
 
@@ -97,9 +162,6 @@ driverforge skills install c4-unit-test --global
 # After upgrading driverforge
 driverforge skills update
 ```
-
-For the JSON these commands return under a coding agent, and the errors they
-can fail with, see [Agents using the CLI](/coding-agents/skills/cli#installing-skills).
 
 ## Global flags
 

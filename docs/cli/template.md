@@ -8,7 +8,16 @@ import TabItem from '@theme/TabItem';
 
 # template
 
-Work with driver templates. `template` has one subcommand, `render`.
+See exactly what your driver template produces, without creating an Anvil
+project each time. `template render` fills in the template's placeholders
+with the name and answers you give, and writes the files to a directory you can
+read, diff and build. Change the template, render it again, and compare.
+
+It's for writing and testing [templates](/cli/templates): the starting points
+`driverforge new` creates drivers from. It renders the template the same way
+[`new`](/cli/new) does, but stops there: no Anvil project, no SDK, no
+`.driverforge` configuration, and no sign-in needed. To start a real driver,
+use `new`.
 
 ## template render
 
@@ -16,9 +25,7 @@ Work with driver templates. `template` has one subcommand, `render`.
 driverforge template render <out> [options]
 ```
 
-Renders a driver template into the directory `<out>`, without setting up a
-project. It's for [template authors](/cli/templates) testing a template. To
-start a real driver from a template, use [`driverforge new`](/cli/new).
+Renders a driver template into the directory `<out>`.
 
 | Option            | Description                                                                                   |
 | ----------------- | --------------------------------------------------------------------------------------------- |

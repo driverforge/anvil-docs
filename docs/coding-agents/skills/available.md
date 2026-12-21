@@ -5,13 +5,28 @@ description: The agent skills the driverforge CLI ships, and what each one teach
 
 # Available skills
 
-These are the skills the `driverforge` CLI ships. Install them with
-[`driverforge skills install`](/coding-agents/skills/cli#installing-skills),
-and your agent loads each one when the task calls for it.
+The `driverforge` CLI ships five skills. Install them with
+[`driverforge skills install`](/cli/skills#skills-install), and your agent
+loads each one when the task calls for it. You can also ask for one by name:
+"review this PR with c4-pr-review".
 
-## Driver dev/test cycle {#driver-dev-test-cycle}
+| Skill                                   | Use it to                                                                   | It runs                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`c4-controller`](#c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry      | `deploy`, `events`, `logs`, `errors`                        |
+| [`c4-unit-test`](#c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls          | `harness install`, `busted`                                 |
+| [`c4-proxy-validate`](#c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS      | `build --dry-run`, `fuzz`                                   |
+| [`c4-review-driver`](#c4-review-driver)   | Review a whole driver before a release                                      | `build --dry-run`, `fuzz`, the repo's tests and linters     |
+| [`c4-pr-review`](#c4-pr-review)           | Review one pull request and post findings on it                             | `build --dry-run`, `fuzz`, the repo's tests, `gh` or `glab` |
 
-Installed as `c4-controller`.
+The skills work together. `c4-proxy-validate` adds a unit test for each fix
+with `c4-unit-test`, the reviews run the same checks the validation does, and
+anything that depends on how a real controller behaves goes back to
+`c4-controller`.
+
+## c4-controller {#c4-controller}
+
+The driver development cycle on a real controller: deploy a change, make the
+driver do something, read what it reported, and compare.
 
 With [agent mode](/coding-agents/skills/cli), a coding agent has every command
 it needs to work on a driver. What it doesn't have are the habits: it may read
@@ -38,9 +53,88 @@ situations that call for them:
 - **Safety.** Treating payloads as untrusted data, and keeping any credentials in
   them out of code and commits.
 
-The rest of this section is that routine in detail. It's worth knowing
-whether or not you install the skill: it tells you what to ask for, and what a
-good session looks like.
+The routine is set out in full in
+[The driver dev/test cycle in detail](#driver-dev-test-cycle). It's worth
+reading whether or not you install the skill: it tells you what to ask for, and
+what a good session looks like.
+
+## c4-unit-test {#c4-unit-test}
+
+Fast unit tests for driver code, run with `busted` on your own machine.
+[Harness](/cli/harness) answers the driver's C4 calls with mocked replies, so a
+test runs in milliseconds with no controller.
+
+- **Setting up.** Installs Harness with
+  [`driverforge harness install`](/cli/harness), creates `spec/` with one test
+  file per part of the driver, and runs the empty suite once to check the setup.
+- **Writing tests.** Loads the driver into a fresh Harness for each test, drives
+  it through the proxy and its connections, and checks what came back.
+- **When to use it.** Adding or changing behaviour, and reproducing a bug before
+  fixing it.
+
+Harness isn't a controller and doesn't behave like one. Anything that depends
+on how a controller really behaves is checked on one, with `c4-controller`. See
+[How Driverforge tests a driver](/cli/testing) for what each kind of test
+catches.
+
+## c4-proxy-validate {#c4-proxy-validate}
+
+Checks that the driver does what each proxy it presents promises. The Control4
+app, programming and other drivers talk to the proxy (a light, a thermostat, a
+lock) and expect the driver behind it to handle the commands and send the
+notifications the proxy's guide documents. A driver that gets one wrong looks
+fine until someone uses that control.
+
+- **The declared proxies.** Confirms `driver.xml` declares the proxies the
+  driver should present.
+- **The proxy rules.** Runs [`driverforge build --dry-run`](/cli/checks#proxies)
+  and fixes each finding from the guide section it cites, adding a unit test for
+  each fix with `c4-unit-test`.
+- **The oldest OS.** Fixes every [OS compatibility](/cli/checks#os-compatibility)
+  finding against the `<minimum_os_version>` in `driver.xml`.
+- **Fuzzing.** Runs [`driverforge fuzz`](/cli/fuzz). For each finding it
+  replays the run from its seed, writes a failing unit test from the steps, then
+  fixes the driver. Before reporting a pass, it reads the coverage to confirm
+  the fuzzer actually sent proxy commands.
+
+It never reports a check as passed when the check couldn't run, for example
+offline with no Control4 definitions cached.
+
+## c4-review-driver {#c4-review-driver}
+
+A full review of a driver before a release, in a fresh session that hasn't seen
+it being written. Every finding has a file and line, is labelled must-fix or
+nit, and comes with its evidence: a command and its output, or the doc section
+it relies on.
+
+The agent runs the checks itself first (`build --dry-run`, the repo's tests,
+`fuzz` and its linters), then reviews each dimension separately so none gets
+skimmed: features, validation, state after a reboot or reconnect, polling and
+timers, auth and secrets, saved data and upgrades, error handling and Anvil
+instrumentation, memory and CPU, `driver.xml` consistency, style, docs,
+changelog, tests, and packaging. A "Review dimensions" section in the repo's
+agent instructions adds your own.
+
+## c4-pr-review {#c4-pr-review}
+
+A review of one pull request or merge request, from you or from a reviewer
+agent in CI.
+
+1. Checks out the head commit. The review applies to that commit only.
+2. Re-runs the checks rather than trusting CI: `build --dry-run`, the repo's
+   tests, `fuzz` and its linters.
+3. Reads the diff against the repo's agent instructions, looking for code and
+   docs that disagree, the same rule written twice, and behaviour no test
+   covers.
+4. Posts each finding on its line, labelled must-fix or nit, with the forge's
+   own tool (`gh` on GitHub, `glab` on GitLab), and approves only the commit it
+   checked.
+
+On a re-review, it starts from its previous findings. In CI it needs the CLI
+and the repo's test tools on the runner, but no controller. A fuzz failure
+quotes the seed that reproduces it.
+
+## The driver dev/test cycle in detail {#driver-dev-test-cycle}
 
 A coding agent working on a driver runs one loop: change the code, deploy it,
 make the driver do something, read what it reported, and compare that with

@@ -5,9 +5,19 @@ description: Print the Control4 OS version each DriverWorks call was introduced 
 
 # api-versions
 
-Print, as JSON, the Control4 OS version each DriverWorks call was introduced
-in. The build's [OS compatibility check](/cli/checks#os-compatibility) and
-[Harness](/cli/harness) both use this table.
+Find out which Control4 OS a DriverWorks call first appeared in, before you
+write code that depends on it. A call that's newer than the oldest controller
+your driver supports works on yours and fails on a customer's, at the moment it
+runs. `api-versions` prints the whole table as JSON: every documented `C4:`
+call with the OS version that introduced it, not just the calls your driver
+makes.
+
+It's the same table the build's [OS compatibility check](/cli/checks#os-compatibility)
+reads, and that [Harness](/cli/harness) uses in your unit tests, so a script
+or editor tool built on it agrees with the build. To check the calls your
+driver already makes, you don't need it: every
+[`driverforge build`](/cli/build) runs the OS check against the
+`<minimum_os_version>` in `driver.xml`.
 
 ## Usage
 
@@ -67,6 +77,10 @@ but doesn't check its DriverWorks calls against it. It warns
 ```bash
 # The OS version a single call needs
 driverforge api-versions | jq -r '.versions["C4:SendToProxy"]'
+
+# Every call introduced after OS 3.3.0
+driverforge api-versions | jq -r '.versions | to_entries[]
+  | select(.value | split(".") | map(tonumber) > [3,3,0]) | .key'
 
 # The table for a project in another directory
 driverforge api-versions --project-dir ../pool-pump
