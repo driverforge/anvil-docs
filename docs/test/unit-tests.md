@@ -11,8 +11,27 @@ to run them.
 
 Tests live in `spec/`, one `<area>_spec.lua` per part of the driver, and run
 with `busted`. A driver created with [`driverforge new`](/cli/new) has `spec/`
-already. To install busted, see
-[Installing it](/test/harness#busted).
+already.
+
+## Installing busted
+
+busted runs on Lua 5.1, the Lua a Control4 controller runs. Install Lua 5.1
+and LuaRocks, the Lua package manager, then busted with it:
+
+```bash title="macOS"
+brew install luajit luarocks
+luarocks --local --lua-version 5.1 --lua-dir "$(brew --prefix luajit)" install busted
+```
+
+```bash title="Debian and Ubuntu"
+sudo apt-get install -y lua5.1 luarocks
+luarocks --local --lua-version 5.1 install busted
+```
+
+Homebrew has no Lua 5.1, so on macOS busted runs under LuaJIT, which runs the
+same code. On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/install).
+busted lands in `~/.luarocks/bin`: add that to your `PATH`. A driver created
+with `driverforge new` already installs and runs busted in its CI pipelines.
 
 ## Testing code that calls DriverWorks APIs
 
@@ -68,7 +87,8 @@ write no fakes:
 - **Hands the test the controls:** the proxy, the clock and timers, web
   requests, network connections and other devices, each one a call away.
 
-Install it once with `driverforge harness install`.
+Install it once with `driverforge harness install`, after
+[its system packages](/test/harness#system-packages).
 
 Each test loads a fresh copy of the driver, does what the controller would,
 and checks what the driver did in return:

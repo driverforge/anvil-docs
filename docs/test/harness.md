@@ -13,8 +13,8 @@ the driver itself rather than only its plain Lua, and
 ## Installing it
 
 Harness runs on macOS and Linux; on Windows, use it under
-[WSL](https://learn.microsoft.com/windows/wsl/install). Setting up takes three
-steps: the system packages, Harness itself, then busted to run your tests.
+[WSL](https://learn.microsoft.com/windows/wsl/install). Setting up takes two
+steps: the system packages, then Harness itself.
 
 ### System packages
 
@@ -45,25 +45,15 @@ driverforge harness install
 ```
 
 The CLI finds your Lua 5.1 or LuaJIT and runs LuaRocks for you, installing
-Harness into `~/.luarocks`. If anything from step 1 is missing, it stops and
+Harness into `~/.luarocks`. If a system package is missing, it stops and
 says what. [`harness install`](/cli/harness) has its options.
 
-### busted
-
-Your [unit tests](/test/unit-tests) run with
-[busted](https://lunarmodules.github.io/busted/). Install it for the same Lua:
-
-| System | Command                                                                                 |
-| ------ | --------------------------------------------------------------------------------------- |
-| macOS  | `luarocks --local --lua-version 5.1 --lua-dir "$(brew --prefix luajit)" install busted` |
-| Linux  | `luarocks --local --lua-version 5.1 install busted`                                     |
-
-It lands in `~/.luarocks/bin`: add that to your `PATH`, then run `busted` in
-your driver project. [Fuzzing](/test/fuzzing) doesn't need busted.
+To run your tests you also need busted: see
+[Installing busted](/test/unit-tests#installing-busted).
 
 ### In CI
 
-A CI runner needs the same three steps. A driver created with
+A CI runner needs the same steps, plus busted to run the tests. A driver created with
 [`driverforge new`](/cli/new) has them in its pipelines already, and
 [Building in CI](/ship/building-in-ci) covers each platform. On Ubuntu:
 
