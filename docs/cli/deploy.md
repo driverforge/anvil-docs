@@ -17,17 +17,16 @@ driverforge deploy [options]
 ```
 
 `deploy` builds your driver (respecting `-c/--configuration`, including the
-configuration's [defaults](/cli/build-configuration#per-configuration-defaults)
+configuration's [defaults](/develop/build-configuration#per-configuration-defaults)
 from the project config), then sends the
-`.c4z` to the [Anvil Agent](/agent/overview) on the controller over a secure
+`.c4z` to the [Anvil Agent](/get-started/anvil-agent) on the controller over a secure
 connection. The agent installs it and reloads the running driver for you. What
 you deploy is always your current source: there is no stale artifact to forget
 about.
 
 Every deploy **bumps the driver's version** per the project's
-[versioning scheme](/cli/versioning): Director only reloads a driver when it
-sees a higher `<version>`, so each deploy consumes a version slot. The bump is
-persisted back to your `driver.xml` after the build succeeds.
+[versioning scheme](/develop/versioning), so each deploy has a version of its
+own. The bump is persisted back to your `driver.xml` after the build succeeds.
 
 The command prints the version it deployed. Pass it to
 [`driverforge logs --version`](/cli/logs#versions) (and `errors` and `events`)
@@ -43,7 +42,7 @@ automatically refreshes them so they load the new UI. Use
 - The project is [initialised](/cli/init) (`driverforge init`)
 - You're [signed in](/cli/login) (`driverforge login`)
 - A target controller is [selected](/cli/device) (`driverforge device select`)
-- The [Anvil Agent](/agent/overview) is installed and running on the controller
+- The [Anvil Agent](/get-started/anvil-agent) is installed and running on the controller
 
 ## Options
 
@@ -56,7 +55,7 @@ automatically refreshes them so they load the new UI. Use
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">
@@ -160,7 +159,7 @@ driverforge logs --version 2026110502
 
 - **Agent unreachable**: the Anvil Agent isn't installed, isn't running, or
   can't be reached at the controller's address. See the
-  [agent docs](/agent/overview).
+  [agent docs](/get-started/anvil-agent).
 - **Agent out of date**: the agent on the controller is too old to accept a
   deploy. Update it with the [`driverforge upgrade`](/cli/upgrade) picker.
 - **Deploy failed**: the controller rejected the driver or it errored on init.

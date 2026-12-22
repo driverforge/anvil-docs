@@ -83,7 +83,7 @@ can still read one controller's telemetry by passing its hardware ID as
 ### `get_integration_guide`
 
 Returns step-by-step instructions for adding the
-[Driverforge SDK](/sdk/installation) to a driver, filled in with the project's
+[Driverforge SDK](/get-started/add-the-sdk) to a driver, filled in with the project's
 own token. If your agent can run the CLI, the first step is
 [`driverforge init`](/cli/init), which does it all for you. This is what an
 agent uses when you ask it to set Anvil up in a driver.
@@ -171,7 +171,7 @@ doesn't make an API newer than it safe to call. Guard those calls with a
 runtime check, or raise the minimum.
 
 [`driverforge build`](/cli/build) packages `driver.xml` as written, and
-[checks](/cli/checks#os-compatibility) the driver's DriverWorks calls
+[checks](/test/checks#os-compatibility) the driver's DriverWorks calls
 against the minimum first.
 
 A driver can read its own minimum with
@@ -187,7 +187,7 @@ local minimum = C4:GetDriverConfigInfo("minimum_os_version")
 
 ### `list_events`
 
-Lists the [events](/platform/events) a project recorded, newest first: every
+Lists the [events](/debug/events) a project recorded, newest first: every
 Control4 callback your driver handled, with its status, driver version,
 controller, duration, arguments and result. This is how an agent finds out what
 your driver actually did, and which callbacks Control4 called in what order.
@@ -219,7 +219,7 @@ Nothing is cut, so this is also where an agent goes after `list_events` warns
 
 ### `list_logs`
 
-Lists the [log lines](/platform/logs) a project recorded, newest first, so the
+Lists the [log lines](/debug/logs) a project recorded, newest first, so the
 agent can read your driver's output without you pasting it in.
 
 Takes the [shared scoping inputs](#scoping-telemetry-reads)
@@ -245,7 +245,7 @@ this is where an agent goes after `list_logs` warns `payload_truncated`.
 
 ### `list_errors`
 
-Lists the [errors](/platform/errors) a project recorded, grouped by cause and
+Lists the [errors](/debug/errors) a project recorded, grouped by cause and
 most frequent first. Each one carries the reference to pass to `get_error`.
 Scoped to a `driverVersion`, `device` or `since`, a group's count and affected
 drivers and versions cover only the occurrences in that scope.
@@ -265,7 +265,7 @@ The result includes:
 - how many times it has happened, and when it was first and last seen
 - the drivers, driver versions and controllers it affected
 - the most recent occurrence's stack trace, mapped back to your source where
-  you've uploaded a [source map](/cli/source-maps)
+  you've uploaded a [source map](/debug/source-maps)
 - the arguments the failing handler was called with
 - the logs emitted during the same event
 
@@ -292,7 +292,7 @@ Takes the [shared scoping inputs](#scoping-telemetry-reads)
 Returns one error occurrence whole, by the ID `list_error_occurrences` gave it:
 the message, the callback it was raised in, its arguments, the last log line
 before it and its stack trace, mapped back to your source where you've uploaded
-a [source map](/cli/source-maps). Where `get_error` reads the whole error, this
+a [source map](/debug/source-maps). Where `get_error` reads the whole error, this
 reads one time it happened. Nothing is cut, so this is also where an agent goes
 after `list_error_occurrences` warns `payload_truncated`.
 

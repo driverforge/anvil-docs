@@ -28,7 +28,7 @@ It works exactly like [`driverforge logs`](/cli/logs): the same
 ## Prerequisites
 
 - You're [signed in](/cli/login) (`driverforge login`)
-- Your driver uses the Anvil SDK and the [Anvil Agent](/agent/overview) is
+- Your driver uses the Anvil SDK and the [Anvil Agent](/get-started/anvil-agent) is
   installed on the controller
 
 ## Options
@@ -68,7 +68,7 @@ driverforge logs --correlation-id <event id>
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

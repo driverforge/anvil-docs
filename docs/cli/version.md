@@ -20,7 +20,7 @@ With no controller selected, it prints just the CLI version.
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">
@@ -85,8 +85,8 @@ driverforge --version
 Unlike the subcommand, the flag never reaches out to a controller and skips
 the CLI's first-run prompts and update check entirely, so it is safe for scripts and
 shell prompts. Once you've
-[selected a controller](/cli/context) (`driverforge device select`), `version` also
-reaches that controller's [Anvil Agent](/agent/overview) (best-effort) and reports:
+[selected a controller](/develop/choosing-a-controller) (`driverforge device select`), `version` also
+reaches that controller's [Anvil Agent](/get-started/anvil-agent) (best-effort) and reports:
 
 - **Controller**: the controller's name
 - **Director**: the Control4 Director (OS) version

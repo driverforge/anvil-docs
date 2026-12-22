@@ -26,7 +26,7 @@ their values), and the error itself, **never your source code or file contents**
 ## Turning it off
 
 Error reporting is off automatically in CI and non-interactive shells, and is
-never offered to a [coding agent](/cli/agents). To disable it everywhere, set
+never offered to a [coding agent](/coding-agents/agent-mode). To disable it everywhere, set
 any of:
 
 - `DRIVERFORGE_NO_ERROR_REPORTING=1`

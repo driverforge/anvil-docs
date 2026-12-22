@@ -74,9 +74,9 @@ export const SITE_FOOTER_COLUMNS: SiteFooterLinkColumn[] = [
     heading: 'Developers',
     links: [
       { label: 'Build with Anvil', href: SITE_URLS.anvil },
-      { label: 'SDK', href: docsSection('sdk') },
+      { label: 'SDK', href: `${SITE_URLS.docs}/get-started/sdk/` },
       { label: 'CLI', href: docsSection('cli') },
-      { label: 'CI/CD', href: docsSection('cicd') },
+      { label: 'CI/CD', href: `${SITE_URLS.docs}/ship/building-in-ci/` },
       { label: 'Coding Agents', href: docsSection('coding-agents') },
     ],
   },

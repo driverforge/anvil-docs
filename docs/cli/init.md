@@ -26,7 +26,7 @@ driverforge init
 
 Run it from inside an existing driver project: a directory with
 `src/manifest.c4zproj`. In a terminal it asks its questions as it goes. Every
-question also has a flag, so a [coding agent](/coding-agents/skills/cli) or a
+question also has a flag, so a [coding agent](/coding-agents/agent-mode) or a
 script can run it without a terminal (see
 [Without a terminal](#without-a-terminal)).
 
@@ -55,12 +55,12 @@ project from a template and runs `init` in it.
    loads.
 3. **Linking an Anvil project** (an existing one, or a new one it creates) and
    provisioning an [API key](/platform/project-tokens).
-4. **Choosing a [versioning scheme](/cli/versioning)**: date-based for new
+4. **Choosing a [versioning scheme](/develop/versioning)**: date-based for new
    drivers; for an existing driver the wizard inspects the current `<version>`,
    proposes the matching scheme (date-shaped stays date, anything else becomes
    an incrementing integer), and states the choice before writing it. The
    scheme is what `--increment` and the ship commands bump with.
-5. **Optionally setting up a [build config](/cli/build-configuration)**: a
+5. **Optionally setting up a [build config](/develop/build-configuration)**: a
    committed `src/config.lua` (your default configuration) plus a
    `src/config.release.lua` override, loaded by your driver via `require('config')`
    and swapped per build with [`driverforge build --configuration`](/cli/build). These
@@ -98,8 +98,8 @@ terminal, any question without its flag is still asked.
 | `--org`                 | The organization to create the project in (default: the active one), or to qualify a bare `--project` slug        |
 | `--platform`            | The new project's platform, by id or name (default: the only supported one)                                      |
 | `--description`         | The new project's description                                                                                     |
-| `--versioning`          | How deploys bump `<version>`: `date` (`YYYYMMDDNN`) or `integer`. See [versioning](/cli/versioning)               |
-| `--build-configs`       | Add the `config.lua` and `config.release.lua` [build configurations](/cli/build-configuration)                    |
+| `--versioning`          | How deploys bump `<version>`: `date` (`YYYYMMDDNN`) or `integer`. See [versioning](/develop/versioning)               |
+| `--build-configs`       | Add the `config.lua` and `config.release.lua` [build configurations](/develop/build-configuration)                    |
 | `--no-build-configs`    | Don't add build configurations                                                                                    |
 | `--logger`              | Forward logs from this logger global, for example `Log`                                                           |
 | `--no-logger`           | Don't forward the driver's logs                                                                                   |
@@ -190,7 +190,7 @@ an advisory card and exits without touching anything:
 In structured output, the result has `already_set_up: true` and describes
 the existing setup.
 
-The one exception: a config predating the [versioning scheme](/cli/versioning)
+The one exception: a config predating the [versioning scheme](/develop/versioning)
 field still gets the one-time versioning interview backfilled: a migration, not
 a setup change.
 
@@ -215,7 +215,7 @@ wrapped `OnDriverInit` in your driver's entry file.
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

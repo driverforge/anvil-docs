@@ -8,7 +8,7 @@ import Screenshot from '@site/src/components/Screenshot';
 # Devices
 
 A **device** is a Control4 controller that's registered to your organization. A
-controller registers itself when the [Anvil Agent](/agent/overview) is installed
+controller registers itself when the [Anvil Agent](/get-started/anvil-agent) is installed
 on it, and from then on it's a target you can deploy drivers to with the
 [CLI](/cli/deploy).
 
@@ -21,7 +21,7 @@ Managing devices requires the **owner** or **admin** role.
 **Devices** is reachable from the **Manage** group in the sidebar, and also from
 **Settings → Devices**. It lists every controller registered to your organization,
 with its name, address, platform, and status (for example **Active** or
-**Revoked**). The [`driverforge device`](/cli/context) commands work against this
+**Revoked**). The [`driverforge device`](/develop/choosing-a-controller) commands work against this
 same list: `driverforge device list` shows these controllers and `driverforge
 device select` chooses which one the CLI deploys to.
 
@@ -66,6 +66,6 @@ are being turned away because the quota is full.
 
 ## Further reading
 
-- [Anvil Agent](/agent/overview): how a controller registers and what the agent does
-- [`driverforge device`](/cli/context): selecting the deploy target from the CLI
+- [Anvil Agent](/get-started/anvil-agent): how a controller registers and what the agent does
+- [`driverforge device`](/develop/choosing-a-controller): selecting the deploy target from the CLI
 - [`driverforge deploy`](/cli/deploy) / [`driverforge sync`](/cli/sync): pushing drivers to a controller

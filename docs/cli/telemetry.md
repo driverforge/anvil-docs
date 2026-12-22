@@ -22,7 +22,7 @@ personal data is ever sent.**
 You can change your mind anytime by setting `DO_NOT_TRACK=1` (or
 `DRIVERFORGE_NO_METRICS=1`). Telemetry is also off automatically in CI and in
 non-interactive shells, where the consent prompt never appears. A
-[coding agent](/cli/agents) is never asked either; your existing choice stands.
+[coding agent](/coding-agents/agent-mode) is never asked either; your existing choice stands.
 
 See also [Error reporting](/cli/error-reporting), which is separate and asks
 before sending each crash report.

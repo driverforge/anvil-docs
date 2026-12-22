@@ -31,7 +31,7 @@ actually running.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `logger` | table | — | Your existing logger instance (see [Automatic Logs](/sdk/log-forwarding)) |
+| `logger` | table | — | Your existing logger instance (see [Automatic Logs](/debug/log-forwarding)) |
 | `logMap` | table | — | Maps canonical levels to your logger's method names |
 
 #### `logMap`
@@ -187,7 +187,7 @@ end
 
 ## `Anvil:ForwardLog()`
 
-Manually forward a log message to Anvil. Not needed if you're using the `logger` option in `Driverforge:Init()`; see [Automatic Logs](/sdk/log-forwarding).
+Manually forward a log message to Anvil. Not needed if you're using the `logger` option in `Driverforge:Init()`; see [Automatic Logs](/debug/log-forwarding).
 
 ```lua
 Anvil:ForwardLog(level, ...)
@@ -198,7 +198,7 @@ Anvil:ForwardLog(level, ...)
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `level` | string | Yes | "DEBUG", "INFO", "WARN", "ERROR", "TRACE" |
-| `...` | any | Yes | The same arguments as a log call. Tables and other non-string values are sent as structured data; see [Tables and Other Values](/sdk/log-forwarding#tables-and-other-values) |
+| `...` | any | Yes | The same arguments as a log call. Tables and other non-string values are sent as structured data; see [Tables and Other Values](/debug/log-forwarding#tables-and-other-values) |
 
 ### Example
 

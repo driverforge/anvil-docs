@@ -8,8 +8,8 @@ import TabItem from '@theme/TabItem';
 # upgrade
 
 See, and interactively apply, everything upgradable in the current context:
-the `driverforge` CLI itself, the [Anvil Agent](/agent/overview) on the selected
-controller, the [Driverforge SDK](/sdk/overview) embedded in the current project,
+the `driverforge` CLI itself, the [Anvil Agent](/get-started/anvil-agent) on the selected
+controller, the [Driverforge SDK](/get-started/sdk) embedded in the current project,
 and the Control4 definitions it pins.
 
 ## Usage
@@ -24,7 +24,7 @@ driverforge upgrade
 **Anvil Agent** (the [selected controller](/cli/device)), **Driverforge SDK** and
 **Control4 definitions** (the current project). Each row shows current → latest versions and status. The CLI's version
 check here is always live, never the daily cached answer behind the passive
-[update notice](/cli/upgrading#update-notices).
+[update notice](/get-started/staying-up-to-date#update-notices).
 
 Available upgrades are selectable when their prerequisites are met. **Nothing is
 pre-selected**: confirming the selection starts the upgrades. For SDK changes,
@@ -48,7 +48,7 @@ What confirming does, per row:
   selected: commit or stash your changes, then re-run.
 - **Control4 definitions**: pins the latest release in `.driverforge/config.json`
   as `definitionsVersion`. The definitions are the proxy rules and DriverWorks
-  API versions the [driver checks](/cli/checks) and [fuzzing](/cli/fuzz) use.
+  API versions the [driver checks](/test/checks) and [fuzzing](/cli/fuzz) use.
   Releases are dated, like `2026121501 (15 Dec 2026)`, and each one covers
   every Control4 OS, so a new release isn't for a new OS: it's a correction or
   a newly covered proxy. It can add warnings, which is why the project pins one.
@@ -61,7 +61,7 @@ What confirming does, per row:
 
 :::note
 An agent too old to report its installed filename can't self-upgrade. Update it
-once in Composer Pro ([instructions](/agent/installation#updating)); after that
+once in Composer Pro ([instructions](/get-started/install-the-agent#updating)); after that
 `driverforge upgrade` can take over.
 :::
 
@@ -91,7 +91,7 @@ and are always an interactive choice.
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

@@ -54,7 +54,7 @@ driverforge completion powershell | Out-String | Invoke-Expression
 ## Output
 
 `completion` prints a shell script, so its output is the same text under a
-[coding agent](/coding-agents/skills/cli) or with `DRIVERFORGE_OUTPUT=json`.
+[coding agent](/coding-agents/agent-mode) or with `DRIVERFORGE_OUTPUT=json`.
 
 
 ## Global flags

@@ -15,7 +15,7 @@ driver against its proxies, or review a pull request. Install them once, commit
 them, and every agent working on the driver follows the same routine.
 
 The skills ship inside the CLI, so an installed skill always describes the CLI
-that installed it. After you [upgrade the CLI](/cli/upgrading), run
+that installed it. After you [upgrade the CLI](/get-started/staying-up-to-date), run
 `driverforge skills update`.
 
 ## skills list
@@ -26,15 +26,15 @@ driverforge skills list
 
 Lists the skills this CLI ships:
 
-| Skill                                                                   | Use it to                                                              |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [`c4-controller`](/coding-agents/skills/available#c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry |
-| [`c4-unit-test`](/coding-agents/skills/available#c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls     |
-| [`c4-proxy-validate`](/coding-agents/skills/available#c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS |
-| [`c4-review-driver`](/coding-agents/skills/available#c4-review-driver)   | Review a whole driver before a release                                 |
-| [`c4-pr-review`](/coding-agents/skills/available#c4-pr-review)           | Review one pull request and post findings on it                        |
+| Skill                                                          | Use it to                                                              |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`c4-controller`](/coding-agents/skills/c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry |
+| [`c4-unit-test`](/coding-agents/skills/c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls     |
+| [`c4-proxy-validate`](/coding-agents/skills/c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS |
+| [`c4-review-driver`](/coding-agents/skills/c4-review-driver)   | Review a whole driver before a release                                 |
+| [`c4-pr-review`](/coding-agents/skills/c4-pr-review)           | Review one pull request and post findings on it                        |
 
-[Available skills](/coding-agents/skills/available) covers what each one
+[Agent skills](/coding-agents/skills/overview#the-skills) covers what each one
 teaches.
 
 ## skills install
@@ -50,10 +50,10 @@ repository. Codex, GitHub Copilot, Gemini CLI, OpenCode and Cursor read skills
 from there. Commit the directory, and everyone working on the driver gets the
 same skills.
 
-| Option     | Description                                                          |
-| ---------- | -------------------------------------------------------------------- |
-| `--global` | Install for the current user, into `~/.agents/skills`, for every project |
-| `--path`   | Install into this directory instead, relative to the current directory |
+| Option     | Description                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `--global` | Install for the current user, into `~/.agents/skills`, for every project                                     |
+| `--path`   | Install into this directory instead, relative to the current directory                                       |
 | `--force`  | Replace a directory of the same name that `driverforge` didn't write, or whatever is at the Claude Code link |
 
 Installing again replaces a copy `driverforge` wrote earlier. A directory of the
@@ -147,7 +147,7 @@ stdout:
 | Error code            | Meaning                                                                         |
 | --------------------- | ------------------------------------------------------------------------------- |
 | `skill_not_found`     | No skill of that name ships with this CLI. `skills list` shows the ones that do |
-| `skill_conflict`      | Something `driverforge` didn't write is in the way. See `--force`              |
+| `skill_conflict`      | Something `driverforge` didn't write is in the way. See `--force`               |
 | `skill_not_installed` | `update` found no skills installed by `driverforge`                             |
 
 ## Examples

@@ -18,21 +18,21 @@ driverforge sync [options]
 ```
 
 `sync` builds first (respecting `-c/--configuration`, including the
-configuration's [defaults](/cli/build-configuration#per-configuration-defaults)
+configuration's [defaults](/develop/build-configuration#per-configuration-defaults)
 from the project config), then ships the bundled
-Lua to the [Anvil Agent](/agent/overview), which swaps it into the
+Lua to the [Anvil Agent](/get-started/anvil-agent), which swaps it into the
 already-loaded driver. What you sync is always your current source: there is no
 stale artifact to forget about. Because it skips the install-and-reload cycle a
 full [`deploy`](/cli/deploy) does, it's much faster, but it only applies when
 the driver's structure hasn't changed. A sync never changes the driver's
-[version](/cli/versioning).
+[version](/develop/versioning).
 
 ## Prerequisites
 
 - The project is [initialised](/cli/init) (`driverforge init`)
 - You're [signed in](/cli/login) (`driverforge login`)
 - A target controller is [selected](/cli/device) (`driverforge device select`)
-- The [Anvil Agent](/agent/overview) is installed and running on the controller
+- The [Anvil Agent](/get-started/anvil-agent) is installed and running on the controller
 - The driver is already installed on the controller; [`deploy`](/cli/deploy) it
   once first so there's a running instance to hot-swap into
 
@@ -43,9 +43,9 @@ running build (same actions, properties, commands, connections, etc.). If you've
 changed any of that, a full reload is required and `sync` will offer to run a
 [`deploy`](/cli/deploy) for you (or do it directly with `--deploy`). The
 escalation runs the full deploy flow, rebuild and
-[version bump](/cli/versioning) included.
+[version bump](/develop/versioning) included.
 
-Run by a [coding agent](/cli/agents), `sync` doesn't offer: it stops with the
+Run by a [coding agent](/coding-agents/agent-mode), `sync` doesn't offer: it stops with the
 error code `deploy_required`, and the agent runs it again with `--deploy`.
 
 Keep these in mind:
@@ -72,7 +72,7 @@ Keep these in mind:
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

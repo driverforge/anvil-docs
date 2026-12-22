@@ -42,6 +42,26 @@ The skills cover the routine. For anything they don't, point your agent at
 [`llms.txt`](pathname:///llms.txt), the index of these docs as Markdown (see
 [Docs your agent can read](/coding-agents/overview#docs-your-agent-can-read)).
 
+## The skills
+
+The `driverforge` CLI ships five skills. Install them with
+[`driverforge skills install`](/cli/skills#skills-install), and your agent
+loads each one when the task calls for it. You can also ask for one by name:
+"review this PR with c4-pr-review".
+
+| Skill                                                          | Use it to                                                              | It runs                                                     |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`c4-controller`](/coding-agents/skills/c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry | `deploy`, `events`, `logs`, `errors`                        |
+| [`c4-unit-test`](/coding-agents/skills/c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls     | `harness install`, `busted`                                 |
+| [`c4-proxy-validate`](/coding-agents/skills/c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS | `build --dry-run`, `fuzz`                                   |
+| [`c4-review-driver`](/coding-agents/skills/c4-review-driver)   | Review a whole driver before a release                                 | `build --dry-run`, `fuzz`, the repo's tests and linters     |
+| [`c4-pr-review`](/coding-agents/skills/c4-pr-review)           | Review one pull request and post findings on it                        | `build --dry-run`, `fuzz`, the repo's tests, `gh` or `glab` |
+
+The skills work together. `c4-proxy-validate` adds a unit test for each fix
+with `c4-unit-test`, the reviews run the same checks the validation does, and
+anything that depends on how a real controller behaves goes back to
+`c4-controller`.
+
 ## When you'll want the MCP server too
 
 The CLI reads errors, events and logs as well, but the
@@ -49,11 +69,16 @@ The CLI reads errors, events and logs as well, but the
 reference shown in Anvil, list your projects, and work in an agent without a
 terminal. Use both.
 
+## Source
+
+The skills live in the CLI's source, which is public at
+[`driverforge/cli`](https://github.com/driverforge/cli).
+
 ## Next steps
 
-- [Available skills](/coding-agents/skills/available): the five skills, what
-  each one teaches, and the driver dev/test cycle in detail
+- [`c4-controller`](/coding-agents/skills/c4-controller): the routine for
+  working on a driver on a real controller, in detail
 - [`driverforge skills`](/cli/skills): installing and updating skills, and
   Claude Code
-- [Agents using the CLI](/coding-agents/skills/cli): agent mode, its output,
+- [Agent mode](/coding-agents/agent-mode): how the CLI behaves for an agent, its output,
   error codes and exit statuses

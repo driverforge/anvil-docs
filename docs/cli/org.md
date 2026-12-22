@@ -37,7 +37,7 @@ driverforge org list
 ```text
    NAME              SLUG       ROLE
 *  Acme Integration  acme       OWNER
-   Bench Labs        bench-labs MEMBER
+   North Labs        north-labs MEMBER
 ```
 
 </TabItem>
@@ -57,8 +57,8 @@ stdout:
     },
     {
       "id": "1b3d5f7a-9c2e-4a6b-8d0f-2e4c6a8b0d1f",
-      "name": "Bench Labs",
-      "slug": "bench-labs",
+      "name": "North Labs",
+      "slug": "north-labs",
       "role": "MEMBER",
       "current": false
     }
@@ -140,8 +140,8 @@ stdout:
 </TabItem>
 </Tabs>
 
-See [Organizations & devices](/cli/context) for how the active org and device fit
-together.
+See [Choosing a controller](/develop/choosing-a-controller) for choosing the
+controller within an organization.
 
 ## Global flags
 

@@ -61,7 +61,7 @@ The two squishy checks matter more than they look. The squisher only preloads
 modules the squishy declares, so a missing declaration isn't a cosmetic
 omission; it's a driver-load error on the controller. The config module is
 only checked when the project has
-[build configurations](/cli/build-configuration). The same class of mistake in
+[build configurations](/develop/build-configuration). The same class of mistake in
 your own modules is caught at build time:
 [`driverforge build` warns](/cli/build#warnings) when a bundled file requires a
 local module the squishy doesn't declare.
@@ -104,13 +104,13 @@ stays [`driverforge upgrade`](/cli/upgrade)'s job.
 
 You review a per-file diff and approve it, exactly as with `init`.
 
-Run by a [coding agent](/cli/agents) without `--yes`, `doctor` lists the
+Run by a [coding agent](/coding-agents/agent-mode) without `--yes`, `doctor` lists the
 repairs it would make, writes nothing, and exits `1`. Run it again with `--yes`
 to apply them.
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

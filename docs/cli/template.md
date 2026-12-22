@@ -13,7 +13,7 @@ project each time. `template render` fills in the template's placeholders
 with the name and answers you give, and writes the files to a directory you can
 read, diff and build. Change the template, render it again, and compare.
 
-It's for writing and testing [templates](/cli/templates): the starting points
+It's for writing and testing [templates](/develop/templates): the starting points
 `driverforge new` creates drivers from. It renders the template the same way
 [`new`](/cli/new) does, but stops there: no Anvil project, no SDK, no
 `.driverforge` configuration, and no sign-in needed. To start a real driver,
@@ -54,12 +54,12 @@ servers and private repositories.
 
 ### Variables
 
-`--name` is the name the [built-in placeholders](/cli/templates#placeholders)
+`--name` is the name the [built-in placeholders](/develop/templates#placeholders)
 are derived from: `--name my-pool-pump` gives `${slug}` = `my-pool-pump`, `${id}` =
 `my_pool_pump` and `${title}` = `My Pool Pump`.
 
 `--set` and `--values` answer the variables the template's
-[`template.json`](/cli/templates#templatejson) declares. A `--values` file
+[`template.json`](/develop/templates#templatejson) declares. A `--values` file
 holds the same answers as JSON:
 
 ```json
@@ -95,7 +95,7 @@ stdout:
 ## Examples
 
 ```bash
-# The official template, into ./scratch
+# Driverforge's template, into ./scratch
 driverforge template render scratch
 
 # Your template from a branch, with its answers in a file

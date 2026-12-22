@@ -13,7 +13,7 @@ driver silently ignores.
 Your own tests check the scenarios you thought of. `fuzz` makes up the ones
 you didn't, and checks that nothing breaks. It doesn't check that the driver
 does the _right_ thing, only that it never crashes, leaks or goes quiet. Use
-both. [How Driverforge tests a driver](/cli/testing) compares the two.
+both. [How Driverforge tests a driver](/test/overview) compares the two.
 
 ## Usage
 
@@ -61,9 +61,9 @@ room), then takes 50 random steps (`--steps`). Each step does one of these:
 Then the run fails everything still outstanding, lets the timers run, and
 checks what's left.
 
-The proxy commands come from the [proxy rules](/cli/checks#proxies) the build
+The proxy commands come from the [proxy rules](/test/checks#proxies) the build
 checks against, so fuzzing sends them when the definitions have rules for your
-proxy (see [supported proxies](/cli/checks#supported-proxies)). Without them, runs still exercise your
+proxy (see [supported proxies](/test/checks#supported-proxies)). Without them, runs still exercise your
 `driver.xml` programming, move the clock and break the traffic your driver
 starts itself, and the output says why no proxy command was sent.
 
@@ -125,7 +125,7 @@ new are counted at the end, with their seeds.
 3. Fix the driver, then fuzz again without a seed.
 
 Mocks and extensions you add for your tests in
-[`spec/harness_ext.lua`](/cli/harness#mocking-a-call) load
+[`spec/harness_ext.lua`](/test/harness#mocking-a-call) load
 for fuzzing too, so they let it reach further into your driver. When fuzzing
 reports `fuzz_setup_incomplete`, it names what Harness refused, such as a
 device or variable your driver looks up at start-up: add it there.
@@ -134,7 +134,7 @@ device or variable your driver looks up at start-up: add it there.
 
 Fuzz in CI with random seeds, as you would locally. A failure prints the seed
 that reproduces it, so a red pipeline is a bug you can replay on your machine
-with `--seed`, not a flaky test. See the [CI/CD guides](/cicd/overview) for
+with `--seed`, not a flaky test. See [Building in CI](/ship/building-in-ci) for
 installing Lua and Harness on a runner.
 
 ## Options
@@ -151,7 +151,7 @@ installing Lua and Harness on a runner.
 ## For coding agents
 
 Under a coding agent, or with `DRIVERFORGE_OUTPUT=json`, fuzz writes one JSON
-document shaped like a build's [`checks`](/cli/checks#for-coding-agents),
+document shaped like a build's [`checks`](/test/checks#for-coding-agents),
 with `fuzz` holding `runs`, `steps`, `failed_seeds`, the `trace` of a
 replay's steps (with `--seed`), and `coverage`: `started`, `commands_sent`,
 `commands_covered`, `commands_documented`, `programming_exercised`,

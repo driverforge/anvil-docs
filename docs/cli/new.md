@@ -13,12 +13,12 @@ Driverforge.
 driverforge new my-driver
 ```
 
-`new` fetches a template, by default the official one from
+`new` fetches a template, by default Driverforge's own, from
 [`driverforge/control4-templates`](https://github.com/driverforge/control4-templates),
 and creates `./my-driver` from it with the driver's name filled in. It then
 runs [`init`](/cli/init) inside the new directory, which asks the same
 questions `driverforge init` does: which project to link or create, the
-[versioning scheme](/cli/versioning), [build configurations](/cli/build-configuration)
+[versioning scheme](/develop/versioning), [build configurations](/develop/build-configuration)
 and the logger to forward.
 
 `new` doesn't change your shell's directory. When it finishes:
@@ -28,7 +28,7 @@ cd my-driver
 ```
 
 For a walkthrough from an empty directory to telemetry in Anvil, see
-[Start a driver from a template](/platform/start-from-a-template).
+[Start a driver from a template](/get-started/start-from-a-template).
 
 ## Prerequisites
 
@@ -42,15 +42,15 @@ For a walkthrough from an empty directory to telemetry in Anvil, see
 1. **Fetches the template.** Nothing is created until the template has
    downloaded and rendered cleanly.
 2. **Creates the project directory**, replacing the template's
-   [placeholders](/cli/templates#placeholders) with values derived from the
+   [placeholders](/develop/templates#placeholders) with values derived from the
    name you gave: `driverforge new my-pool-pump` gives `${slug}` =
    `my-pool-pump`, `${id}` = `my_pool_pump` and `${title}` = `My Pool Pump`.
-   The official template starts the driver with unit tests in `spec/` and a
+   Driverforge's template starts the driver with unit tests in `spec/` and a
    CI pipeline that builds it, runs the tests and [fuzzes](/cli/fuzz) it on
    every push, with the CLI pinned to the release that created it. It asks
    which CI system you use: `github` (the default), `gitlab`, `buildkite`, or
    `none` for any other; answer up front with `--set ci=gitlab`. For another
-   system, the [CI recipes](/cicd/overview) show the commands to run.
+   system, the [CI recipes](/ship/building-in-ci) show the commands to run.
 3. **Runs `init`**, which embeds the latest Driverforge SDK, wraps
    `OnDriverInit`, and links or creates the Anvil project. A new project has
    nothing to review against, so `init` applies its changes straight away,
@@ -101,7 +101,7 @@ self-hosted servers and private repositories. `new` never prompts for git
 credentials: if the clone needs a password and no credential helper or SSH
 key supplies it, the clone fails.
 
-To write your own templates, see [Authoring templates](/cli/templates).
+To write your own templates, see [Authoring templates](/develop/templates).
 
 ## Options
 
@@ -153,7 +153,7 @@ In JSON output, the result lists the created files, `init`'s result, and
 ## Examples
 
 ```bash
-# The official template, answering init's questions as you go
+# Driverforge's template, answering init's questions as you go
 driverforge new my-driver
 
 # One of your own templates, from a private GitLab repository, at tag v2

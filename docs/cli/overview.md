@@ -26,7 +26,7 @@ Composer import required.
 
 ## Quick Start
 
-First, [install the CLI](/cli/installation) if you haven't already.
+First, [install the CLI](/get-started/install-the-cli) if you haven't already.
 
 Building is entirely local and needs no account. Deploying does: it acts on a
 real controller, so you sign in and pick a target first.
@@ -57,12 +57,12 @@ driverforge deploy
 **Build & package**
 
 - [`driverforge build`](/cli/build): Bundle and package your driver
-- [Source maps](/cli/source-maps): Generate source maps for readable stack traces (`driverforge build -s`)
+- [Source maps](/debug/source-maps): Generate source maps for readable stack traces (`driverforge build -s`)
 
 **Test**
 
-- [How Driverforge tests a driver](/cli/testing): The checks, unit tests, fuzzing and the controller, and what each catches
-- [Driver checks](/cli/checks): What every build checks, and how to skip a finding
+- [How Driverforge tests a driver](/test/overview): The checks, unit tests, fuzzing and the controller, and what each catches
+- [Driver checks](/test/checks): What every build checks, and how to skip a finding
 - [`driverforge fuzz`](/cli/fuzz): Run your driver dozens of times at random with its traffic broken on purpose
 - [`driverforge harness install`](/cli/harness): Install Harness, which fuzzing and your unit tests run under
 - [`driverforge api-versions`](/cli/api-versions): Print the DriverWorks API versions the OS check uses
@@ -112,7 +112,7 @@ These apply to every command:
 | `--no-update-check` | Don't check for a newer `driverforge` release after the command runs                                     |
 | `--help`, `-h`      | Show help for the command                                                                                |
 
-Running under a coding agent? See [Coding agents](/cli/agents) for how the CLI
+Running under a coding agent? See [Coding agents](/coding-agents/agent-mode) for how the CLI
 adapts its output.
 
 `driverforge --version` (on the bare command) prints the CLI version and exits; see

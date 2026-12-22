@@ -61,7 +61,7 @@ sending telemetry immediately (see [Project tokens and API
 keys](/platform/project-tokens)), then takes you straight to the setup instructions
 with the filter narrowed to your new project.
 
-From there, follow the [Quick start](/platform/quick-start) to wire the SDK
+From there, follow the [Quick start](/get-started/quick-start) to wire the SDK
 into your driver and send your first events. The setup view is a temporary state:
 once telemetry arrives, that same page becomes the normal dashboard.
 
@@ -111,7 +111,7 @@ anything you still need first.
 
 ## Further reading
 
-- [Quick start](/platform/quick-start), wire the SDK into your driver and send your first events
+- [Quick start](/get-started/quick-start), wire the SDK into your driver and send your first events
 - [Project tokens](/platform/project-tokens), how a project's token works and why it's safe to commit
 - [Members & roles](/platform/members), who can create and manage projects
 - [Plans](/platform/plans), project limits by plan

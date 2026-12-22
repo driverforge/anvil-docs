@@ -30,7 +30,7 @@ It works exactly like [`driverforge logs`](/cli/logs): the same
 ## Prerequisites
 
 - You're [signed in](/cli/login) (`driverforge login`)
-- Your driver uses the Anvil SDK and the [Anvil Agent](/agent/overview) is
+- Your driver uses the Anvil SDK and the [Anvil Agent](/get-started/anvil-agent) is
   installed on the controller
 
 ## Options
@@ -81,7 +81,7 @@ driverforge get <ref>
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">
@@ -179,7 +179,7 @@ driverforge errors --version 2026110502
 Errors from the last ten minutes on one controller:
 
 ```bash
-driverforge errors --device bench-a --since 10m
+driverforge errors --device office --since 10m
 ```
 
 Wait for an error after triggering an action, and fail if none arrives:

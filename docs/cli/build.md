@@ -44,7 +44,7 @@ the `squishy` build file live alongside it in `src/`.
 | Option                  | Description                                                                                                                                                                 |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--configuration`, `-c` | Build a named configuration: swaps `src/config.<name>.lua` in as `config.lua` for this build. Omit to build the default `config.lua` as-is                                  |
-| `--increment`, `-i`     | Bump the version per the project's [versioning scheme](/cli/versioning) before building. Requires an [initialised](/cli/init) project                                       |
+| `--increment`, `-i`     | Bump the version per the project's [versioning scheme](/develop/versioning) before building. Requires an [initialised](/cli/init) project                                       |
 | `--version`             | Stamp an exact `<version>` for this build, persisted to `driver.xml` on success. Works without init; mutually exclusive with `--increment`                                  |
 | `--c4zproj`             | Path to the `.c4zproj` manifest (default `src/manifest.c4zproj`)                                                                                                            |
 | `--output-dir`, `-o`    | Directory for the built `.c4z` (default `dist/`)                                                                                                                            |
@@ -88,13 +88,13 @@ to come from the controller's runtime and never warns.
 
 Every build, including the one [`sync`](/cli/sync), [`deploy`](/cli/deploy) and
 [`run`](/cli/run) start with, checks the driver: its
-[proxies](/cli/checks#proxies),
-[OS compatibility](/cli/checks#os-compatibility),
-[driver.xml](/cli/checks#driverxml) and [names](/cli/checks#names).
+[proxies](/test/checks#proxies),
+[OS compatibility](/test/checks#os-compatibility),
+[driver.xml](/test/checks#driverxml) and [names](/test/checks#names).
 They read the Lua without running it. The frame gets a `checks` row, and the
 findings are listed after it.
 
-An [error](/cli/checks#severity) fails the build before packaging, so a driver
+An [error](/test/checks#severity) fails the build before packaging, so a driver
 that would break on the controller never reaches it:
 
 ```
@@ -108,14 +108,14 @@ The proxy check uses rules Driverforge serves to signed-in accounts. Signed
 out or offline with none cached, the build warns and goes ahead without it.
 Fuzzing runs the driver and takes a while, so it is
 [`driverforge fuzz`](/cli/fuzz)'s; run it before you ship.
-[Exclusions and ignore comments](/cli/checks#ignoring-findings) skip
+[Exclusions and ignore comments](/test/checks#ignoring-findings) skip
 findings, configured with `checks.exclude` in `.driverforge/config.json`.
-`--no-checks` skips the checks. [How Driverforge tests a driver](/cli/testing)
+`--no-checks` skips the checks. [How Driverforge tests a driver](/test/overview)
 shows where the checks fit with unit tests and fuzzing.
 
 Under a coding agent, or with `DRIVERFORGE_OUTPUT=json`, the findings are the
 build result's `checks`, with `issues` and `warnings`. A build that fails on
-them is a `validation_failed` error. See [Driver checks](/cli/checks) for
+them is a `validation_failed` error. See [Driver checks](/test/checks) for
 every code.
 
 ### Dry run {#dry-run}
@@ -138,9 +138,9 @@ Under a coding agent, a dry run's result has `"dry_run": true` and
 Warnings are advisory by default: the build completes and packages the
 artifact. Pass `--warnings-as-errors` to fail the build before packaging when
 any warning fires. Use it in CI, where a warned build must not produce an
-artifact; the [GitHub Action](/cicd/github-actions#fail-on-warnings),
-[Buildkite plugin](/cicd/buildkite#fail-on-warnings) and
-[GitLab template](/cicd/gitlab) recipes show it wired in.
+artifact; the [GitHub Action](/ship/github-actions#fail-on-warnings),
+[Buildkite plugin](/ship/buildkite#fail-on-warnings) and
+[GitLab template](/ship/gitlab) recipes show it wired in.
 
 ## Output
 
@@ -159,7 +159,7 @@ dist/
 Pass `--configuration <name>` (or `-c <name>`) to swap a committed
 `src/config.<name>.lua` override in for the build instead, for example
 `--configuration release`. It's an opt-in system; see
-[Build configuration](/cli/build-configuration) for the full picture.
+[Build configuration](/develop/build-configuration) for the full picture.
 
 **Naming.** A plain build (the default configuration) keeps the driver's naked
 name (`my-driver.c4z`). A named configuration is suffixed so builds coexist:
@@ -167,19 +167,19 @@ name (`my-driver.c4z`). A named configuration is suffixed so builds coexist:
 `(release)` suffix to the device name in Composer. A release configuration can
 opt out of the suffixes (`--no-suffix`, or `"suffix": false` in the project
 config) to ship under the naked name; see
-[Per-configuration defaults](/cli/build-configuration#per-configuration-defaults).
+[Per-configuration defaults](/develop/build-configuration#per-configuration-defaults).
 
 **Per-configuration defaults.** An [initialised](/cli/init) project can set
 encryption and naming defaults per configuration in `.driverforge/config.json`,
 so `driverforge build -c release` alone produces the final release artifact. Flags
 always override the config. See
-[Per-configuration defaults](/cli/build-configuration#per-configuration-defaults).
+[Per-configuration defaults](/develop/build-configuration#per-configuration-defaults).
 
 ### Versioning
 
 A plain build never touches the driver's `<version>`: what's authored is what
 ships. Pass `--increment` to bump it per the project's versioning scheme, or
-`--version` to stamp an exact value. See [Versioning](/cli/versioning) for the
+`--version` to stamp an exact value. See [Versioning](/develop/versioning) for the
 schemes and the full picture of when versions change.
 
 ### What it prints
@@ -253,7 +253,7 @@ driverforge build --configuration release -i -s
 
 Full release artifact (encrypted, naked name) with no config file, using
 flags alone (or set these once per configuration in the
-[project config](/cli/build-configuration#per-configuration-defaults) and drop
+[project config](/develop/build-configuration#per-configuration-defaults) and drop
 the flags):
 
 ```bash
@@ -270,7 +270,7 @@ driverforge build --c4zproj packaging/manifest.c4zproj -o build/out
 
 Build with `--sourcemap` to emit a `.map` alongside the package so Anvil can map
 error stack traces back to your original source files instead of the bundled
-output. See [`driverforge sourcemap`](/cli/source-maps) for the details.
+output. See [`driverforge sourcemap`](/debug/source-maps) for the details.
 
 ```bash
 driverforge build --sourcemap

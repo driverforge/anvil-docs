@@ -1,42 +1,15 @@
 ---
-sidebar_position: 1
-slug: /
-description: "Anvil gives you visibility into what's happening inside your Control4 driver: events, logs, and errors in real time."
+description: "Anvil, Driverforge's web app: how it's organised around your organization, the dashboard, live streaming, keyboard shortcuts, and where you manage projects, members, devices and billing."
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
 # Overview
 
-Anvil gives you a real-time view of what's happening inside your Control4 drivers. Events, logs, and errors stream in as they happen, so there's no guessing what your driver is doing and no digging through Composer's Lua output.
-
-<Screenshot name="dashboard" alt="Anvil project dashboard" />
-
-## Why Anvil
-
-Developing Control4 drivers can feel like working in the dark:
-
-- **Events are opaque** - Proxies call your driver's code, but it can be hard to know which commands are being received, what data they're sent with, and which events need to be handled in your driver.
-- **Errors vanish** - Uncaught errors are easy to miss, relying on text logging that easily gets lost between Composer refreshes and driver reloads.
-- **Debugging is painful** - Print statements and log diving only get you so far.
-
-Anvil captures every handler call, log line and unhandled error in your driver automatically, and keeps them, so you can see exactly what Control4 sent your driver and what your driver did with it.
-
-## How it works
-
-![Anvil architecture: Your driver → Anvil Agent → Anvil](/img/anvil-architecture.svg)
-
-1. **Install the Agent** - A system driver on your dev controller that streams data to Anvil
-2. **Add the Driverforge SDK** - A small Lua library that instruments your driver automatically
-3. **Watch the stream** - Events appear in real-time as your driver runs
-
-The [Quick start](/platform/quick-start) takes you through all three.
-
-## Requirements
-
-Anvil needs **Control4 OS 3.3.1 or newer** on the controller running your driver.
-
-On older controllers the SDK disables itself at load, so a driver that ships with it is safe to install anywhere; it simply produces no telemetry where it cannot be delivered. See [SDK installation](/sdk/installation#control4-os-331-or-newer).
+[Anvil](https://dev.driverforge.com) is Driverforge's web app. It's where your
+drivers' telemetry lands, and where you manage everything around them: your
+organization and the people in it, the projects your drivers report to, the
+controllers you deploy to, and your plan.
 
 ## How Anvil is organised
 
@@ -50,7 +23,7 @@ The left sidebar is the same on every page:
 
 - At the **top**, the organization you're currently in. Click it to switch organizations or add a new one.
 - **Dashboard**, your organization's activity at a glance.
-- **Build**, the three data views: [Events](/platform/events), [Logs](/platform/logs), and [Errors](/platform/errors).
+- **Build**, the three data views: [Events](/debug/events), [Logs](/debug/logs), and [Errors](/debug/errors).
 - **Manage**, shortcuts to [Projects](/platform/projects) and [Devices](/platform/devices), plus **Settings** for everything else.
 - At the **bottom**, your user menu: your own account settings, the light/dark theme, keyboard shortcuts, and links to the docs, community, and changelog.
 
@@ -62,26 +35,6 @@ Above the dashboard and each of the three data views sit two controls:
 
 - The **project filter**, which narrows the view to one or more projects. Leaving everything selected (the default) shows the whole organization. Your selection is held in the page URL, so a filtered view is a link you can share. The dropdown also has a **New project** row, which is the quickest way to create one.
 - The **time range**, covering 15 minutes through to 90 days, clamped to your [plan](/platform/plans)'s retention window, along with the pause button for the live stream.
-
-## What you get
-
-### Events
-
-Every handler call your driver receives is captured automatically: `OnPropertyChanged`, `ExecuteCommand`, `ReceivedFromProxy`, and [100+ others](/sdk/automatic-capture). For each event you can see the exact arguments Control4 passed, how long your handler took to execute, and whether it succeeded or threw.
-
-[Learn more about Events →](/platform/events)
-
-### Logs
-
-Forward your driver's log output to Anvil and see it in real time, persisted across driver reloads and Composer refreshes. Filter by level, search by message, and jump from a log entry to the event that produced it.
-
-[Learn more about Logs →](/platform/logs)
-
-### Errors
-
-When your driver throws, Anvil captures the error with a full stack trace and groups identical errors together. See at a glance which errors are new, which are recurring, and how often each one occurs.
-
-[Learn more about Errors →](/platform/errors)
 
 ## The dashboard
 
@@ -118,7 +71,7 @@ On macOS, `Ctrl+Alt` is shown as `⌃⌥`.
 
 ## Managing your workspace
 
-Beyond the data views, the platform is where you manage everything around your drivers:
+Everything around your drivers is managed here:
 
 - [Organizations](/platform/organizations), your top-level workspace, with [members & roles](/platform/members)
 - [Your account](/platform/account), your personal login, separate from any organization

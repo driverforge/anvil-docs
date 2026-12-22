@@ -179,5 +179,5 @@ agents that signed in through the browser usually do this for you.
 ## Next steps
 
 - See what your agent can ask for in the [tools reference](/coding-agents/mcp/tools).
-- Add the [`driverforge` CLI](/coding-agents/skills/cli) so your agent can deploy the fixes it
+- Add the [`driverforge` CLI](/coding-agents/agent-mode) so your agent can deploy the fixes it
   makes.

@@ -21,15 +21,14 @@ driverforge device <subcommand>
 
 ## Prerequisites
 
-- You're [signed in](/cli/login) (`driverforge login`) with an [organization](/cli/org)
-  selected (`driverforge org select`)
+- You're [signed in](/cli/login) (`driverforge login`)
 
 ## Subcommands
 
 ### driverforge device list
 
 List the controllers registered to your active organization; `*` marks the
-selected one. A controller registers itself when the [Anvil Agent](/agent/overview)
+selected one. A controller registers itself when the [Anvil Agent](/get-started/anvil-agent)
 is installed on it.
 
 ```bash
@@ -42,7 +41,7 @@ driverforge device list
 ```text
    NAME         HOST          STATUS
 *  Living Room  192.168.1.40  ACTIVE
-   Bench A      192.168.1.52  ACTIVE
+   Office      192.168.1.52  ACTIVE
 ```
 
 </TabItem>
@@ -64,7 +63,7 @@ stdout:
     },
     {
       "id": "4c3b2a19-0f8e-4d7c-b6a5-948372615f0e",
-      "name": "Bench A",
+      "name": "Office",
       "hardware_id": "000FFF4D5E6F",
       "hostname": "control4-ea1-000fff4d5e6f",
       "ip": "192.168.1.52",
@@ -171,7 +170,7 @@ one, or `--select` to choose the target again before refreshing. The controller
 agent must support navigator refresh; update it with
 [`driverforge upgrade`](/cli/upgrade) if it does not.
 
-See [Organizations & devices](/cli/context) for how the deploy target is resolved.
+See [Choosing a controller](/develop/choosing-a-controller) for how the deploy target is resolved.
 
 ## Global flags
 

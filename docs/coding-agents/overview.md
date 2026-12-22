@@ -1,39 +1,47 @@
 ---
 sidebar_position: 1
-description: Give Claude Code, Cursor and other coding agents direct access to your drivers' Anvil telemetry and the driverforge CLI.
+description: Give Claude Code, Cursor and other coding agents Driverforge's agent skills, the driverforge CLI and your drivers' Anvil telemetry.
 ---
 
 # Overview
 
 Coding agents such as Claude Code, Cursor, Gemini CLI and Codex can work on a
 Control4 driver the way you do: change the code, deploy it, trigger it, read
-what it reported, and fix what went wrong. Driverforge gives them two ways in.
+what it reported, and fix what went wrong. Driverforge gives them three things:
 
-- **[MCP server](/coding-agents/mcp/overview)**: connects your agent to Anvil,
-  so it can read your projects' errors, events and logs itself instead of you
-  copying them into the chat.
-- **[Agent skills](/coding-agents/skills/overview)**: the `driverforge` CLI
-  recognises when an agent is running it, drops its prompts and prints
-  machine-readable output, and the skills it ships teach the agent to build,
-  deploy and read telemetry from the terminal.
+- **[Agent skills](/coding-agents/skills/overview)**: a library of skills that
+  teach the agent how Control4 driver work is done: the deploy, trigger and
+  read loop, writing unit tests under Harness, checking a driver against its
+  proxy and fuzzing it, and reviewing a driver or a pull request. They ship
+  with the CLI: `driverforge skills install`.
+- **The CLI's [agent mode](/coding-agents/agent-mode)**: when an agent runs
+  `driverforge`, the CLI drops its prompts and prints structured output with
+  stable error codes, so the agent can build, deploy and read telemetry
+  itself.
+- **The [MCP server](/coding-agents/mcp/overview)**: connects the agent to
+  Anvil, so it can read your projects' errors, events and logs, even without
+  a terminal.
 
 ## What an agent can do
 
-With the MCP server connected, you can ask your agent things like:
+With the skills installed, you can hand your agent whole jobs:
 
-- "Set up Anvil in this driver."
-- "What errors has the Pool Pump driver hit in the last day?"
+- "Set up Driverforge in this driver."
+- "Find out what the pump's status endpoint really returns, then parse it."
+- "Add a unit test for the retry, and fix the bug it finds."
+- "Check this driver against the lock proxy and fuzz it before the release."
+- "Review this pull request."
 - "Look into POOLPUMP-4F2A9C1B and fix it."
-- "I've just pressed Play on the touch screen. Did `PlayEpisode` run, and what
-  did it log?"
 
-The agent finds the project, reads the telemetry, and works from what the
-driver actually did rather than from your description of it.
+The agent works from what the driver actually did on the controller, not from
+your description of it. [Agent skills](/coding-agents/skills/overview#the-skills)
+lists each skill and what it does.
 
-## MCP server or CLI?
+## Skills, CLI or MCP server?
 
-Use both. They overlap on reading telemetry, but each does something the other
-can't:
+Use all three: the skills are what the agent knows, and the CLI and the MCP
+server are how it acts. The CLI and the MCP server overlap on reading
+telemetry, but each does something the other can't:
 
 |                                                 | MCP server | CLI |
 | ----------------------------------------------- | ---------- | --- |
@@ -44,11 +52,11 @@ can't:
 | List your projects and fetch setup instructions | Yes        | No  |
 | Workflow prompts (diagnose, observe, verify)    | Yes        | No  |
 | Set up the SDK in a driver                      | No         | Yes |
-| Build, deploy and sync a driver                 | No         | Yes |
+| Build, test, deploy and sync a driver           | No         | Yes |
 | Needs a terminal                                | No         | Yes |
 
-An agent with only the MCP server can diagnose a problem; one with the CLI as
-well can also ship the fix and confirm it worked.
+An agent with only the MCP server can diagnose a problem; one with the CLI and
+the skills can also ship the fix and confirm it worked.
 
 ## Docs your agent can read
 

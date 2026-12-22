@@ -35,7 +35,7 @@ options, for error occurrences and events.
 ## Prerequisites
 
 - You're [signed in](/cli/login) (`driverforge login`)
-- Your driver uses the Anvil SDK and the [Anvil Agent](/agent/overview) is
+- Your driver uses the Anvil SDK and the [Anvil Agent](/get-started/anvil-agent) is
   installed on the controller, so there is telemetry to read
 
 ## Choosing what to read
@@ -46,7 +46,7 @@ Each part of the scope is taken from the first place that sets it:
 2. An environment variable: `DRIVERFORGE_ORG`, `DRIVERFORGE_PROJECT`,
    `DRIVERFORGE_DEVICE`
 3. The project's `.driverforge/config.json` (organization and project)
-4. Your selected [organization and controller](/cli/context)
+4. Your selected organization and [controller](/develop/choosing-a-controller)
 
 A flag only affects that one run; it never changes your selection. With
 `--org`, `--project`, `--device` and `--version`, the command works anywhere,
@@ -67,8 +67,7 @@ has more than one, the command stops and lists them so you can pass `--device`.
 | `<n>`         | That driver version                             |
 | `latest`      | The highest version the controller has reported |
 
-Pass the version `driverforge deploy` printed. `latest` may be another
-developer's deploy on a shared controller.
+After a `driverforge deploy`, `latest` is the version you just deployed.
 
 Version filtering needs a driver built with an SDK that tags logs and events
 with their version. Entries from older SDKs have no version and only appear
@@ -111,7 +110,7 @@ an entry twice.
 ## Output
 
 On a terminal the output is readable text, with the scope it used printed
-first. Piped, or run by a [coding agent](/cli/agents), it is JSON: one document with a
+first. Piped, or run by a [coding agent](/coding-agents/agent-mode), it is JSON: one document with a
 `scope`, the `entries` and any `warnings`; with `--follow`, one JSON line per
 entry. Data goes to stdout and everything else to stderr, so you can pipe
 straight into `jq`.
@@ -120,7 +119,7 @@ Messages are printed exactly as the driver logged them. A log's `payload` is
 `{"args": […], "argsTruncated": false}` when the log call was given anything but
 strings, and `null` otherwise: `args` holds the call's arguments as structured
 JSON, and `argsTruncated` is `true` when the SDK's size limits cut them (see
-[Tables and Other Values](/sdk/log-forwarding#tables-and-other-values)). As
+[Tables and Other Values](/debug/log-forwarding#tables-and-other-values)). As
 text, the arguments print as indented JSON under the log line.
 
 A message or arguments longer than `--max-payload-bytes` is cut, marked as
@@ -227,7 +226,7 @@ driverforge logs --version 2026110502
 Read from a specific controller and version, with no project or selection:
 
 ```bash
-driverforge logs --org acme --project smart-tv --device bench-a --version 12 --tail 50
+driverforge logs --org acme --project smart-tv --device office --version 12 --tail 50
 ```
 
 Warnings and errors from the last ten minutes:

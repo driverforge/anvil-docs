@@ -19,10 +19,10 @@ const DOCS = path.join(__dirname, '..', '..', 'docs');
 
 /** Pages whose snippets are meant to carry the reader's own token. */
 const SUBSTITUTING_PAGES = [
-  'sdk/overview.md',
-  'sdk/installation.md',
+  'get-started/sdk.md',
+  'get-started/add-the-sdk.md',
   'sdk/api-reference.md',
-  'sdk/log-forwarding.md',
+  'debug/log-forwarding.md',
 ];
 
 /**

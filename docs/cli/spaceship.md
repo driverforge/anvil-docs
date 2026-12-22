@@ -4,8 +4,8 @@ sidebar_position: 14
 
 # Spaceship prompt
 
-Show your active Driverforge [context](/cli/context) (the selected
-organization and controller) right in your shell prompt, the way
+Show your active Driverforge context (the selected
+organization and [controller](/develop/choosing-a-controller)) right in your shell prompt, the way
 [Spaceship](https://spaceship-prompt.sh) shows the git branch or the Azure
 subscription:
 
@@ -108,5 +108,5 @@ SPACESHIP_DRIVERFORGE_SYMBOL="🛠️ "
 
 ## Related
 
-- [Context](/cli/context): how org and controller selection works
+- [Choosing a controller](/develop/choosing-a-controller): how the CLI picks the controller
 - [`driverforge org`](/cli/org) / [`driverforge device`](/cli/device): the commands the section reads

@@ -12,7 +12,7 @@ runs. `api-versions` prints the whole table as JSON: every documented `C4:`
 call with the OS version that introduced it, not just the calls your driver
 makes.
 
-It's the same table the build's [OS compatibility check](/cli/checks#os-compatibility)
+It's the same table the build's [OS compatibility check](/test/checks#os-compatibility)
 reads, and that [Harness](/cli/harness) uses in your unit tests, so a script
 or editor tool built on it agrees with the build. To check the calls your
 driver already makes, you don't need it: every

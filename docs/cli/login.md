@@ -25,11 +25,11 @@ code, opens your browser to confirm it, and waits while you authorize. **Your
 password is never entered into or seen by the CLI.** After you authorize, it
 stores the credentials locally and prompts you to pick the
 [organization](/cli/org) to work in (skipped if you belong to only one). See
-[Authentication](/cli/authentication) for the bigger picture.
+[Authentication](/get-started/sign-in) for the bigger picture.
 
-Run by a [coding agent](/cli/agents), `login` doesn't open a browser. It writes
+Run by a [coding agent](/coding-agents/agent-mode), `login` doesn't open a browser. It writes
 the link and code as an
-[`action_required`](/coding-agents/skills/cli#when-a-person-has-to-act) line for the agent to
+[`action_required`](/coding-agents/agent-mode#when-a-person-has-to-act) line for the agent to
 hand to you, and waits while you approve. It can't show the organization
 picker, so pass `--org` if you belong to more than one.
 
@@ -42,7 +42,7 @@ picker, so pass `--org` if you belong to more than one.
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">

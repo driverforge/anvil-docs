@@ -39,7 +39,7 @@ driver back, or pass `--deploy-on-exit` and `run` does it for you.
 - The project is [initialised](/cli/init) (`driverforge init`)
 - You're [signed in](/cli/login) (`driverforge login`)
 - A target controller is [selected](/cli/device) (`driverforge device select`)
-- The [Anvil Agent](/agent/overview) is installed and running on the controller
+- The [Anvil Agent](/get-started/anvil-agent) is installed and running on the controller
 - A Lua 5.1 interpreter is on your machine. LuaJIT is the easiest to get
   (`brew install luajit`); the CLI looks for `lua5.1`, `luajit` or `lua` on your
   `PATH`, or uses whatever `--lua` or `DRIVERFORGE_LUA` points at.
@@ -237,7 +237,7 @@ An address for `--debug` needs the `=`: `--debug=host:port`. A bare
 
 ## Output
 
-In a terminal the output is for reading. Under a [coding agent](/coding-agents/skills/cli), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
+In a terminal the output is for reading. Under a [coding agent](/coding-agents/agent-mode), or with `DRIVERFORGE_OUTPUT=json`, the result is one JSON document on stdout and progress is one JSON object per line on stderr.
 
 <Tabs groupId="output">
 <TabItem value="interactive" label="Interactive">
