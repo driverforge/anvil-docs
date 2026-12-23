@@ -63,7 +63,7 @@ checks what's left.
 
 The proxy commands come from the [proxy rules](/test/checks#proxies) the build
 checks against, so fuzzing sends them when the definitions have rules for your
-proxy (see [supported proxies](/test/checks#supported-proxies)). Without them, runs still exercise your
+proxy (see [Proxy rules](/test/proxy-rules)). Without them, runs still exercise your
 `driver.xml` programming, move the clock and break the traffic your driver
 starts itself, and the output says why no proxy command was sent.
 

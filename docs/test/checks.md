@@ -67,10 +67,10 @@ your Lua against the published guide for each one. Every proxy finding is a
 warning: you implement a proxy a command at a time, and the warnings are
 what's left.
 
-| Code                               | Meaning                                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------------- |
-| `proxy_command_unhandled`          | `driver.xml` declares a capability that brings a command, and no Lua handles it |
-| `proxy_notification_param_missing` | `C4:SendToProxy` sends a notification without a parameter its guide requires    |
+| Code                               | Meaning                                                                          |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| `proxy_command_unhandled`          | `driver.xml` declares a capability that expects a command, and no Lua handles it |
+| `proxy_notification_param_missing` | `C4:SendToProxy` sends a notification without a parameter its guide requires     |
 
 No command is required of every driver. A capability is a promise, though. A
 fan that declares it can reverse gets a direction control in the Control4 app,
@@ -85,10 +85,10 @@ and the proxy sends `SET_DIRECTION` when someone uses it:
 If no Lua handles `SET_DIRECTION`, the build warns `proxy_command_unhandled`
 at the capability's line in `driver.xml`. The guide is why: "This command
 would only be valid if the `can_reverse` capability is set to true in the
-driver file." A capability set to `false`, `0` or left empty brings nothing,
-and fuzzing doesn't send the commands it would bring. The check reads `driver.xml`, so
-a capability you turn on at runtime with `DYNAMIC_CAPABILITIES_CHANGED` isn't
-seen.
+driver file." A capability set to `false`, `0` or left empty expects nothing,
+and fuzzing doesn't send the commands it would expect. The check reads
+`driver.xml`, so a capability you turn on at runtime with
+`DYNAMIC_CAPABILITIES_CHANGED` isn't seen.
 
 The check only flags what a guide makes mandatory. Your driver needn't send
 every notification its proxy documents, and a notification no guide
@@ -112,48 +112,10 @@ every proxy yet; the build says which proxies it couldn't check.
 
 #### Supported proxies {#supported-proxies}
 
-The proxy check, and the proxy commands [fuzzing](/cli/fuzz) sends, cover
-these proxies. The name is the one `driver.xml` declares in `<proxy>`:
-
-| Proxy           | Device                 | Snap One guide                                                                        |
-| --------------- | ---------------------- | ------------------------------------------------------------------------------------- |
-| `lock`          | Lock                   | [lock](https://snap-one.github.io/docs-driverworks-proxyprotocol-lock/)               |
-| `light_v2`      | Light                  | [lightv2](https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/)         |
-| `thermostatV2`  | Thermostat             | [tstat](https://snap-one.github.io/docs-driverworks-proxyprotocol-tstat/)             |
-| `blind`         | Blind (also `blindV2`) | [blind](https://snap-one.github.io/docs-driverworks-proxyprotocol-blind/)             |
-| `fan`           | Fan                    | [fan](https://snap-one.github.io/docs-driverworks-proxyprotocol-fan/)                 |
-| `tv`            | TV                     | [tv](https://snap-one.github.io/docs-driverworks-proxyprotocol-tv/)                   |
-| `receiver`      | Receiver               | [receiver](https://snap-one.github.io/docs-driverworks-proxyprotocol-receiver/)       |
-| `avswitch`      | A/V switch             | [avswitch](https://snap-one.github.io/docs-driverworks-proxyprotocol-avswitch/)       |
-| `dvd`           | DVD player             | [dvd](https://snap-one.github.io/docs-driverworks-proxyprotocol-dvd/)                 |
-| `media_player`  | Media player           | [mediaplayer](https://snap-one.github.io/docs-driverworks-proxyprotocol-mediaplayer/) |
-| `discchanger`   | Disc changer           | [disc](https://snap-one.github.io/docs-driverworks-proxyprotocol-disc/)               |
-| `projector`     | Projector              | [projector](https://snap-one.github.io/docs-driverworks-proxyprotocol-projector/)     |
-| `satellite`     | Satellite receiver     | [satellite](https://snap-one.github.io/docs-driverworks-proxyprotocol-satellite/)     |
-| `tuner`         | AV tuner               | [tuner](https://snap-one.github.io/docs-driverworks-proxyprotocol-tuner/)             |
-| `tunerXM`       | XM receiver            | [xm](https://snap-one.github.io/docs-driverworks-proxyprotocol-xm/)                   |
-| `pool`          | Pool                   | [pool](https://snap-one.github.io/docs-driverworks-proxyprotocol-pool/)               |
-| `camera`        | Camera                 | [camera](https://snap-one.github.io/docs-driverworks-proxyprotocol-camera/)           |
-| `keypad_proxy`  | Keypad                 | [keypad](https://snap-one.github.io/docs-driverworks-proxyprotocol-keypad/)           |
-| `uibutton`      | UI button              | [uibutton](https://snap-one.github.io/docs-driverworks-proxyprotocol-uibutton/)       |
-| `securitypanel` | Security panel         | [security](https://snap-one.github.io/docs-driverworks-proxyprotocol-security/)       |
-| `security`      | Security partition     | [security](https://snap-one.github.io/docs-driverworks-proxyprotocol-security/)       |
-| `amplifier`     | Amplifier              | [amplifier](https://snap-one.github.io/docs-driverworks-proxyprotocol-amplifier/)     |
-| `cd`            | CD player              | [cd](https://snap-one.github.io/docs-driverworks-proxyprotocol-cd/)                   |
-| `intercomproxy` | Intercom               | [intercom](https://snap-one.github.io/docs-driverworks-proxyprotocol-intercom/)       |
-
-These aren't covered yet:
-
-- **Media service** (`media_service`): Snap One doesn't publish a guide for it.
-- **Audio switch** (`aswitch`): Snap One's guide documents only five of its
-  commands and none of its notifications, which isn't enough to check against.
-- **Mixer**: Snap One publishes a guide for it, but Driverforge has no rules
-  for it yet.
-
-Contact and relay drivers don't present a proxy, so there's nothing to check.
-
-A driver with no `<proxies>` presents none, and the check passes. To skip a
-`C4:SendToProxy` finding, see [Ignoring findings](#ignoring-findings).
+The proxy check, and the proxy commands [fuzzing](/cli/fuzz) sends, cover the
+proxies in [Proxy rules](/test/proxy-rules), which has a page for each one with
+the commands each capability expects, the notification parameters the check
+requires, and the rule definition.
 
 ### OS compatibility {#os-compatibility}
 

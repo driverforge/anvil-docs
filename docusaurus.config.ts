@@ -4,6 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import {cliVersionRemark} from './src/lib/cliVersion';
 import {githubDark, githubLight} from './src/lib/prismThemes';
 import llmsPlugin from './src/plugins/llms';
+import {generateProxyRulesPages} from './src/lib/proxyRules/generate';
 
 // Load .env at config-load time so values are available for fields like
 // the navbar href below. docusaurus-plugin-dotenv (registered under
@@ -84,7 +85,7 @@ const config: Config = {
         includeOrder: [
           'get-started/**',
           'develop/*',
-          'test/*',
+          'test/**',
           'debug/*',
           'ship/*',
           'coding-agents/**',
@@ -341,4 +342,9 @@ const config: Config = {
   } satisfies Preset.ThemeConfig,
 };
 
-export default config;
+export {config};
+
+export default async function createConfig(): Promise<Config> {
+  await generateProxyRulesPages(`${__dirname}/docs`);
+  return config;
+}

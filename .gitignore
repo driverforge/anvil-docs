@@ -5,6 +5,8 @@
 /build
 
 # Generated files
+/docs/test/proxy-rules.md
+/docs/test/proxy-rules/
 .docusaurus
 .cache-loader
 

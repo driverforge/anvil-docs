@@ -8,10 +8,10 @@ describe('docusaurus.config.ts', () => {
   });
 
   const loadConfig = () => {
-    let config: typeof import('../docusaurus.config').default;
+    let config: typeof import('../docusaurus.config').config;
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      config = require('../docusaurus.config').default;
+      config = require('../docusaurus.config').config;
     });
     return config!;
   };
