@@ -67,10 +67,28 @@ your Lua against the published guide for each one. Every proxy finding is a
 warning: you implement a proxy a command at a time, and the warnings are
 what's left.
 
-| Code                               | Meaning                                                                               |
-| ---------------------------------- | ------------------------------------------------------------------------------------- |
-| `proxy_command_unhandled`          | The proxy sends a command every driver of its type must handle, and no Lua handles it |
-| `proxy_notification_param_missing` | `C4:SendToProxy` sends a notification without a parameter its guide requires          |
+| Code                               | Meaning                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------- |
+| `proxy_command_unhandled`          | `driver.xml` declares a capability that brings a command, and no Lua handles it |
+| `proxy_notification_param_missing` | `C4:SendToProxy` sends a notification without a parameter its guide requires    |
+
+No command is required of every driver. A capability is a promise, though. A
+fan that declares it can reverse gets a direction control in the Control4 app,
+and the proxy sends `SET_DIRECTION` when someone uses it:
+
+```xml
+<capabilities>
+  <can_reverse>true</can_reverse>
+</capabilities>
+```
+
+If no Lua handles `SET_DIRECTION`, the build warns `proxy_command_unhandled`
+at the capability's line in `driver.xml`. The guide is why: "This command
+would only be valid if the `can_reverse` capability is set to true in the
+driver file." A capability set to `false`, `0` or left empty brings nothing,
+and fuzzing doesn't send the commands it would bring. The check reads `driver.xml`, so
+a capability you turn on at runtime with `DYNAMIC_CAPABILITIES_CHANGED` isn't
+seen.
 
 The check only flags what a guide makes mandatory. Your driver needn't send
 every notification its proxy documents, and a notification no guide

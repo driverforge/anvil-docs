@@ -44,9 +44,9 @@ real:
 ## Driver checks: does the code make sense?
 
 The [checks](/test/checks) read your Lua and `driver.xml` without running
-anything. They know what Control4 knows: which calls exist on which OS, what
-each proxy's guide says the driver must handle and send, what `driver.xml` may
-declare. So they catch a mistake the moment you build, before it costs a
+anything. They know what Control4 knows: which calls exist on which OS, which
+commands your capabilities commit you to and which parameters a notification
+needs, what `driver.xml` may declare. So they catch a mistake the moment you build, before it costs a
 deploy. They can't tell you what the code does when it runs.
 
 ## Unit tests: does it do what I meant?
