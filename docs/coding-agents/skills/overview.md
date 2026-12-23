@@ -11,8 +11,8 @@ what went wrong. Agent skills teach it to do that well.
 
 A skill is a set of instructions an agent loads when the task calls for it.
 Skills follow the open [Agent Skills](https://agentskills.io) specification, so
-the same skill works in Claude Code, Codex, Gemini CLI and any other agent that
-supports it.
+any agent that supports them can use them. [Supported agents](/coding-agents/skills/agents)
+lists where each one looks and which have been tested.
 
 ## How it works
 

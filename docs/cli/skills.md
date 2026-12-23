@@ -46,9 +46,10 @@ driverforge skills install [skill...] [options]
 Installs the named skills, or all of them when you name none.
 
 By default they go into `.agents/skills` at the root of the current Git
-repository. Codex, GitHub Copilot, Gemini CLI, OpenCode and Cursor read skills
-from there. Commit the directory, and everyone working on the driver gets the
-same skills.
+repository. Codex, GitHub Copilot, Gemini CLI and OpenCode read skills from
+there; [Supported agents](/coding-agents/skills/agents) lists where each agent
+looks and which have been tested. Commit the directory, and everyone working on
+the driver gets the same skills.
 
 | Option     | Description                                                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------------ |
@@ -97,8 +98,9 @@ of the current Git repository, and `~/.agents/skills`.
 created where `.claude` exists. Something else at a link path gets a warning and
 is left alone; `update` never replaces it.
 
-A skill the CLI has since renamed is replaced by its successor, and a copy you
-had edited is saved beside it first. With no `driverforge`-installed skills in
+A skill the CLI has since renamed is replaced by its successor (an installed
+`anvil-driver-dev-cycle` becomes `c4-controller`), and a copy you had edited is
+saved beside it first. With no `driverforge`-installed skills in
 the directories it searched, `update` fails with `skill_not_installed`.
 
 ## Output

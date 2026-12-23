@@ -125,6 +125,7 @@ const sidebars: SidebarsConfig = {
         'coding-agents/skills/c4-proxy-validate',
         'coding-agents/skills/c4-review-driver',
         'coding-agents/skills/c4-pr-review',
+        'coding-agents/skills/agents',
       ],
     },
     {
