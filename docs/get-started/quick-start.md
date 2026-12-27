@@ -9,7 +9,8 @@ driver, and deploy it. Events start streaming to Anvil as soon as the driver
 loads.
 
 Starting a new driver rather than adding Anvil to an existing one? See
-[Start a driver from a template](/get-started/start-from-a-template).
+[Start a driver from a template](/get-started/start-from-a-template), or have
+a coding agent [build it for you](/get-started/build-with-an-agent).
 
 ## Prerequisites
 

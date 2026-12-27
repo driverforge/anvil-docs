@@ -7,7 +7,8 @@ description: Create a new Control4 driver from a template with driverforge new a
 Starting a new driver? `driverforge new` creates the project from a template
 with the Driverforge SDK already set up, so the driver sends telemetry from
 its first deploy. To add Anvil to a driver you already have, follow the
-[Quick start](/get-started/quick-start) instead.
+[Quick start](/get-started/quick-start) instead. To have a coding agent build
+the driver, see [Build a driver with a coding agent](/get-started/build-with-an-agent).
 
 ## Prerequisites
 

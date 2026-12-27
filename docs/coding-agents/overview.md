@@ -26,6 +26,9 @@ what it reported, and fix what went wrong. Driverforge gives them three things:
 
 With the skills installed, you can hand your agent whole jobs:
 
+- "Build a driver for this pool pump. Its API is documented at …"
+  ([Build a driver with a coding agent](/get-started/build-with-an-agent) walks
+  through it.)
 - "Set up Driverforge in this driver."
 - "Find out what the pump's status endpoint really returns, then parse it."
 - "Add a unit test for the retry, and fix the bug it finds."

@@ -12,8 +12,13 @@ Driverforge is a set of tools for building Control4 drivers. The `driverforge`
 CLI creates, builds, tests and deploys a driver from your terminal, and
 [Anvil](https://dev.driverforge.com) shows you what the driver does once it's
 running on a controller: every call Control4 makes into it, everything it
-logs, and every error it throws. Coding agents such as Claude Code can use both,
-so an agent can work on a driver the way you do.
+logs, and every error it throws.
+
+Coding agents such as Claude Code use both, the way you do. Give one the
+device's documentation and it can
+[build the whole driver](/get-started/build-with-an-agent): it tests the
+driver against a mock of the device and on your controller, and hands it to
+you as a pull request with its tests passing.
 
 <Screenshot name="dashboard" alt="Anvil project dashboard" />
 
@@ -34,7 +39,8 @@ Developing Control4 drivers can feel like working in the dark:
 
 Driverforge deploys a change in seconds from the terminal, records what the
 driver did so you can read it back, and tests a driver on your own machine
-before it reaches a controller.
+before it reaches a controller. A coding agent can do all of that by itself,
+so it can check its own work against what the driver actually did.
 
 ## The pieces
 
@@ -68,9 +74,12 @@ before it reaches a controller.
 
 ## Where to start
 
-- **Starting a new driver?** [Start a driver from a template](/get-started/start-from-a-template).
+- **Want a coding agent to build the driver?**
+  [Build a driver with a coding agent](/get-started/build-with-an-agent).
+- **Starting a new driver yourself?** [Start a driver from a template](/get-started/start-from-a-template).
 - **Adding Driverforge to a driver you already have?** Follow the
-  [Quick start](/get-started/quick-start).
+  [Quick start](/get-started/quick-start), or ask your agent to "set up
+  Driverforge in this driver".
 
 Then, as you need them:
 
@@ -81,7 +90,7 @@ Then, as you need them:
 - **[Debug](/debug/overview):** read what a driver did, and find out why.
 - **[Ship](/ship/overview):** build releases in CI and keep your tools current.
 - **[Coding agents](/coding-agents/overview):** Driverforge's agent skills
-  teach an agent to do all of the above with you.
+  teach an agent to do all of the above, with you or by itself.
 - **[Platform](/platform/overview):** Anvil, and your organization, projects
   and plan.
 - **[Reference](/cli/overview):** every CLI command, the SDK API and the agent's

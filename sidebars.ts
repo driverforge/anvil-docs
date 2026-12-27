@@ -17,6 +17,7 @@ const commands = (...ids: string[]) => ({
 const sidebars: SidebarsConfig = {
   getStartedSidebar: [
     { type: 'doc', id: 'get-started/overview', label: 'Overview' },
+    'get-started/build-with-an-agent',
     'get-started/quick-start',
     'get-started/install-the-cli',
     'get-started/sign-in',
