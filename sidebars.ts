@@ -214,7 +214,7 @@ const sidebars: SidebarsConfig = {
             'cli/new',
             'cli/org',
             'cli/replay',
-            { type: 'doc', id: 'cli/run', className: 'menu-coming-soon' },
+            'cli/run',
             'cli/scenario',
             'cli/set',
             'cli/skills',
