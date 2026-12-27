@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # get
 
+**Requires:** CLI v0.9.0 or later · **Plans:** [All plans](/platform/plans)
+
 Fetch one log, error or event by its id, with its full, untruncated payload,
 or an error group by its reference.
 

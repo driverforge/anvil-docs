@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # logs
 
+**Requires:** CLI v0.9.0 or later · **Plans:** [All plans](/platform/plans)
+
 Read your driver's log entries from the terminal, scoped to the controller
 and the exact version you just deployed. No copying them out of the web app.
 

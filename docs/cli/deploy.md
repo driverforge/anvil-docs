@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # deploy
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Build and deploy your driver to a controller without leaving the terminal or
 switching contexts.
 

@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # upgrade
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 See, and interactively apply, everything upgradable in the current context:
 the `driverforge` CLI itself, the [Anvil Agent](/get-started/anvil-agent) on the selected
 controller, the [Driverforge SDK](/get-started/sdk) embedded in the current project,

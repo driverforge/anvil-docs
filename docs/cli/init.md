@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # init
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Set up Anvil in an existing Control4 driver project: embed the SDK, wrap
 `OnDriverInit`, link an Anvil project, and (optionally) add a build config.
 

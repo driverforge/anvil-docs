@@ -5,6 +5,8 @@ description: Install Harness, the Driverforge test engine for Control4 drivers, 
 
 # harness
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Harness is the Driverforge test engine for Control4 drivers: it runs your
 driver on your machine. [`fuzz`](/cli/fuzz) and your own unit tests run under
 it. See [Harness](/test/harness).

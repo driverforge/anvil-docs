@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # set
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Change a property, or a network connection's address, on the driver on your
 development controller, as a dealer would in Composer's Properties or
 Connections tab.

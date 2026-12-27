@@ -4,6 +4,8 @@ description: Read the current properties and variables of a driver on your devel
 
 # state
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Read what the driver on your development controller holds right now: its
 properties and its variables, as JSON.
 

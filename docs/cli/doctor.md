@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # doctor
 
+**Requires:** CLI v0.7.0 or later · **Plans:** [All plans](/platform/plans)
+
 Check that a driver project still has everything [`driverforge init`](/cli/init)
 set up, and restore whatever is missing.
 

@@ -4,6 +4,8 @@ sidebar_position: 13
 
 # completion
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Generate a shell autocompletion script for `driverforge`, so commands, subcommands, and
 flags tab-complete. `driverforge completion` on its own does nothing; run the subcommand
 for your shell.

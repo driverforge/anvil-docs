@@ -5,6 +5,8 @@ description: Print the Control4 OS version each DriverWorks call was introduced 
 
 # api-versions
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Find out which Control4 OS a DriverWorks call first appeared in, before you
 write code that depends on it. A call that's newer than the oldest controller
 your driver supports works on yours and fails on a customer's, at the moment it

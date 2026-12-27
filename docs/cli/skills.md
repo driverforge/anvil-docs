@@ -8,6 +8,8 @@ import TabItem from '@theme/TabItem';
 
 # skills
 
+**Requires:** CLI v0.9.0 or later · **Plans:** [All plans](/platform/plans)
+
 Teach your coding agent to work on Control4 drivers the way you would. A skill
 is a set of instructions the agent loads when the task calls for it: how to
 deploy a change and read what the driver reported, write unit tests, check the

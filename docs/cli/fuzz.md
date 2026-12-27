@@ -5,6 +5,8 @@ description: Run a Control4 driver dozens of times at random with its traffic br
 
 # fuzz
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Run your driver dozens of times at random with its network broken on
 purpose, and find the bugs that only show up when things go wrong: an error
 in a response handler, a reconnect loop that leaks timers, a command the

@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # events
 
+**Requires:** CLI v0.9.0 or later · **Plans:** [All plans](/platform/plans)
+
 Read the events your driver handled, with their arguments and results, from
 the terminal, scoped to the controller and the exact version you just deployed.
 

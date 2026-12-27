@@ -8,6 +8,8 @@ import TabItem from '@theme/TabItem';
 
 # template
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 See exactly what your driver template produces, without creating an Anvil
 project each time. `template render` fills in the template's placeholders
 with the name and answers you give, and writes the files to a directory you can

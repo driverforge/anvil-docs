@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # logout
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Log out and remove your stored Driverforge credentials.
 
 ## Usage

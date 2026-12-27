@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # device
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Manage the active deploy target: the Control4 controller that [`deploy`](/cli/deploy),
 and [`upgrade`](/cli/upgrade) act on, and that [`logs`](/cli/logs),
 [`errors`](/cli/errors) and [`events`](/cli/events) read from. The CLI remembers it so you

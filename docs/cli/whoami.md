@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # whoami
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Show the currently signed-in user.
 
 ## Usage

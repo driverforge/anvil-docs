@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # scenario
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Run [scenarios](/test/scenarios), scripts that drive a driver through a
 multi-step flow on your development controller and check what happened at
 each step, or record one from a flow you went through by hand.

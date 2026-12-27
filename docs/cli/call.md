@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # call
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Make the driver on your development controller do something without anyone
 touching Navigator: run a Control4 callback, or any global function the driver
 defines, with the arguments you choose.

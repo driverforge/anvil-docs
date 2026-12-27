@@ -7,15 +7,12 @@ import TabItem from '@theme/TabItem';
 
 # run
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Run your driver's Lua on your own machine while a real controller drives it.
 Save a file, trigger the action again, and the new code handles it: no build,
 no deploy, no waiting for the driver to reload. When you need to look closer,
 attach a debugger and step through your handlers with breakpoints.
-
-:::info[Coming soon]
-`driverforge run` isn't available in the current release; running it reports
-that it's coming soon. This page describes how it will work.
-:::
 
 ## Usage
 

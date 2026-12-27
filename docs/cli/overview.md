@@ -64,6 +64,7 @@ driverforge deploy
 - [`driverforge fuzz`](/cli/fuzz): Run your driver dozens of times at random with its traffic broken on purpose
 - [`driverforge harness install`](/cli/harness): Install Harness, which fuzzing and your unit tests run under
 - [`driverforge api-versions`](/cli/api-versions): Print the DriverWorks API versions the OS check uses
+- [`driverforge run`](/cli/run): Run your driver locally against a real controller, with no build or deploy between changes, and an optional debugger
 - [`driverforge call`](/cli/call): Run a callback or function in the driver on your development controller
 - [`driverforge set`](/cli/set): Change a property or a connection's address on the driver on your development controller
 - [`driverforge state`](/cli/state): Read the driver's current properties and variables as JSON
@@ -94,10 +95,6 @@ driverforge deploy
 - [`driverforge upgrade`](/cli/upgrade): Show and apply available upgrades (CLI, agent, SDK)
 - [`driverforge version`](/cli/version): Print the CLI version (and the selected controller's versions)
 - [`driverforge completion`](/cli/completion): Generate a shell autocompletion script
-
-**Coming soon**
-
-- [`driverforge run`](/cli/run): Run your driver locally against a real controller, with no build or deploy between changes, and an optional debugger
 
 Run `driverforge <command> --help` (or `driverforge help <command>`) for the full flags and
 usage of any command.

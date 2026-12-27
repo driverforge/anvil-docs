@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # org
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Manage the active organization: the workspace your projects, devices, and billing
 belong to. The CLI remembers it so the deploy commands don't need it every time.
 `driverforge org` on its own does nothing; run one of its subcommands.

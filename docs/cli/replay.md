@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # replay
 
+**Requires:** CLI v2.0.0 or later · **Plans:** [All plans](/platform/plans)
+
 Run a callback the driver already handled again, with the same arguments,
 on a development controller: reproduce a bug from a captured event, or check
 a fix against the exact input that broke it.

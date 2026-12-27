@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # version
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Print the `driverforge` CLI version and, when a controller is selected, the Director
 and Anvil Agent versions running on it.
 

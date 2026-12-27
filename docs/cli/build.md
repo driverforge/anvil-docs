@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 # build
 
+**Requires:** CLI v0.6.0 or later · **Plans:** [All plans](/platform/plans)
+
 Bundle your Lua source and produce a `.c4z` driver package. Building is entirely
 local: no account or controller required.
 

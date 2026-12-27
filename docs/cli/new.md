@@ -4,6 +4,8 @@ sidebar_position: 8
 
 # new
 
+**Requires:** CLI v1.1.0 or later · **Plans:** [All plans](/platform/plans)
+
 Create a Control4 driver project from a template, then set it up for
 Driverforge.
 
