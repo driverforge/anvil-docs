@@ -24,9 +24,12 @@ situations that call for them:
   before shipping, understanding timing, and checking startup.
 - **The loop.** Deploy, trigger, read the captured events and logs, compare,
   and repeat, with the exact command for each step.
-- **Triggering.** Preferring triggers the agent can cause itself, and the
-  routine for asking you to press a button and then waiting for the result,
-  rather than asking you to paste logs.
+- **Triggering.** Preferring triggers the agent can cause itself, with
+  [`call`](/cli/call) and [`set`](/cli/set), checking the result with
+  [`state`](/cli/state), and writing repeatable flows as
+  [scenarios](/test/scenarios). When only a person can do it, the routine for
+  asking you to press a button and then waiting for the result, rather than
+  asking you to paste logs.
 - **The decision rules.** What each exit status and error code means, and what
   to do about it.
 - **Safety.** Treating payloads as untrusted data, and keeping any credentials in
@@ -106,7 +109,9 @@ agent can cause on its own.
 | Trigger                 | Examples                                                                   | What the agent does                                                                |
 | ----------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Driver-initiated        | The reload on deploy (`OnDriverInit`, `OnDriverLateInit`), timers, polling | Deploys and reads. No one else is needed                                           |
-| Controller or UI action | A button in the Control4 UI, a programming event, a room or device command | Only a person can do it. The agent tells you exactly what to do, then waits for it |
+| Callback or property    | A command, a proxy message, a UI request, a timer, a property change       | Runs it itself with [`call`](/cli/call) or [`set`](/cli/set), on a development controller |
+| Multi-step flow         | A sequence of the above, with waits and checks between them               | Writes and runs a [scenario](/test/scenarios)                                      |
+| Controller or UI action | Anything `call` and `set` can't reach, such as a person in the Control4 UI | Only a person can do it. The agent tells you exactly what to do, then waits for it |
 | Vendor-initiated        | The device or its cloud pushes an update                                   | Causes it from the vendor side if it can, otherwise asks you                       |
 
 How a driver is usually exercised varies from driver to driver. A good agent

@@ -22,11 +22,10 @@ Your scheme is recorded in `.driverforge/config` when you initialise the project
 | `driverforge build`             | Never changes it. The driver builds exactly as authored.                                                   |
 | `driverforge build --increment` | Bumps per your scheme, persisted to `driver.xml` after a successful build.                                 |
 | `driverforge build --version N` | Stamps the exact value you give, persisted to `driver.xml` after a successful build.                       |
-| `driverforge sync`              | Never changes it. A hot-swap updates the running instance without a reload.                                |
 | `driverforge deploy`            | Bumps per your scheme, so every deploy has a version of its own. |
 
 ## Uninitialised projects
 
-Plain `driverforge build` works on any driverpackager-style project with no account and no setup, and the version passes through exactly as authored. What [`driverforge init`](/cli/init) unlocks is version management and the ship commands: bumping needs a scheme, and the scheme is chosen during init. Without one, `--increment` stops with a friendly "Versioning not configured" pointing you at `driverforge init`, and [`sync`](/cli/sync)/[`deploy`](/cli/deploy) require an initialised project up front.
+Plain `driverforge build` works on any driverpackager-style project with no account and no setup, and the version passes through exactly as authored. What [`driverforge init`](/cli/init) unlocks is version management and the ship commands: bumping needs a scheme, and the scheme is chosen during init. Without one, `--increment` stops with a friendly "Versioning not configured" pointing you at `driverforge init`, and [`deploy`](/cli/deploy) requires an initialised project up front.
 
 `--version` is the exception: an explicit value needs no scheme, so it works anywhere, initialised or not.

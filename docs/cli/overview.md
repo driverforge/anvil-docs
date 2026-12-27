@@ -15,8 +15,6 @@ Composer import required.
   package, with optional script encryption and source maps
 - **Deploy**: Build your driver and push it to a controller through the Anvil
   Agent, watching it reload, without switching to Composer
-- **Sync**: Build and hot-swap a driver's Lua into the running instance for
-  fast iteration, skipping the full reload
 - **Manage context**: Sign in once, then choose the organization and the target
   controller the deploy commands act on
 - **Read telemetry**: Read your driver's logs, errors and events for the
@@ -66,11 +64,15 @@ driverforge deploy
 - [`driverforge fuzz`](/cli/fuzz): Run your driver dozens of times at random with its traffic broken on purpose
 - [`driverforge harness install`](/cli/harness): Install Harness, which fuzzing and your unit tests run under
 - [`driverforge api-versions`](/cli/api-versions): Print the DriverWorks API versions the OS check uses
+- [`driverforge call`](/cli/call): Run a callback or function in the driver on your development controller
+- [`driverforge set`](/cli/set): Change a property or a connection's address on the driver on your development controller
+- [`driverforge state`](/cli/state): Read the driver's current properties and variables as JSON
+- [`driverforge replay`](/cli/replay): Run a captured callback again on a development controller
+- [`driverforge scenario`](/cli/scenario): Run and record multi-step scenarios against the driver on your development controller
 
 **Deploy**
 
 - [`driverforge deploy`](/cli/deploy): Build and deploy your driver to a controller (full reload)
-- [`driverforge sync`](/cli/sync): Build and hot-swap your driver's Lua without a full reload
 
 **Account & context**
 

@@ -52,7 +52,7 @@ telemetry, but each does something the other can't:
 | List your projects and fetch setup instructions | Yes        | No  |
 | Workflow prompts (diagnose, observe, verify)    | Yes        | No  |
 | Set up the SDK in a driver                      | No         | Yes |
-| Build, test, deploy and sync a driver           | No         | Yes |
+| Build, test and deploy a driver                 | No         | Yes |
 | Needs a terminal                                | No         | Yes |
 
 An agent with only the MCP server can diagnose a problem; one with the CLI and

@@ -55,9 +55,8 @@ the last step:
 3. Trigger the action again: press the button in Composer or the app, send the
    command, wait for the next poll. The new code handles it.
 
-Saving reloads your driver in place, under the same rules as
-[`sync`](/cli/sync): handlers are redefined, `OnDriverInit` and
-`OnDriverLateInit` don't run again, and in-memory state survives. A file that
+Saving reloads your driver in place: handlers are redefined, `OnDriverInit`
+and `OnDriverLateInit` don't run again, and in-memory state survives. A file that
 fails to compile is reported, and the previous code keeps running.
 
 `print` output and errors appear in your terminal as they happen, so a coding
@@ -230,6 +229,7 @@ Saving a file while you're stopped reloads it when the process continues.
 | `--deploy-on-exit`      | When `run` stops, build and deploy your driver to replace the stub, as `driverforge deploy` would              |
 | `--no-relay`            | Send everything through the broker, not over your local network through the agent                              |
 | `--no-reload`           | Don't reload your driver when source files change                                                              |
+| `--no-checks`           | Skip the [driver checks](/cli/build#driver-checks) the build runs                                             |
 | `--lua`                 | Lua 5.1 interpreter to run your driver with (default: `lua5.1`, `luajit` or `lua` on `PATH`)                   |
 
 An address for `--debug` needs the `=`: `--debug=host:port`. A bare

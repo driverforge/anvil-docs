@@ -26,8 +26,25 @@ driverforge errors --version latest
 reported, which is the one you just deployed, since every build gets a
 higher version.
 
-[`sync`](/cli/sync) is quicker while you iterate: it swaps new Lua into the
-running driver without a full reload. [Debug](/debug/overview) covers reading
+You don't need someone in Navigator to make it do something. Run the
+callback yourself with [`call`](/cli/call), or change a property or a
+connection's address with [`set`](/cli/set), as Control4 would:
+
+```bash
+driverforge call ExecuteCommand '["START",{"ID":"7"}]' --driver poolpump.c4z --driver-id 42
+driverforge set --property "Poll Interval" 30 --driver poolpump.c4z --driver-id 42
+```
+
+Each prints a trace ID: `driverforge events --correlation-id <traceId>` reads
+what that call did. [`state`](/cli/state) shows the driver's properties and
+variables afterwards.
+
+When you'll run the same steps again, write them as a
+[scenario](/test/scenarios): a file that makes the calls, waits, and checks
+the driver's replies, logs, variables and [device mocks](/test/device-mocks)
+at each step.
+
+[Debug](/debug/overview) covers reading
 events, logs and errors in depth, in Anvil or from the terminal.
 
 ## When the controller disagrees with Harness

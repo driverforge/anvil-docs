@@ -12,7 +12,6 @@ carries more than deploys:
 - **[`deploy`](/cli/deploy)** sends a built driver, and the agent installs it
   and reloads it. For a driver that isn't on the controller yet, the CLI first
   asks where in the project to add it.
-- **[`sync`](/cli/sync)** swaps new Lua into the running driver.
 - **[`upgrade`](/cli/upgrade)** updates the agent itself.
 - **[`device refresh-navigators`](/cli/device#driverforge-device-refresh-navigators)**
   makes the controller's navigators re-read a driver's screens, as `deploy`
@@ -80,6 +79,12 @@ locked down:
 - **Signed in.** Every request carries your Driverforge sign-in, and the agent
   checks it belongs to the account the agent is signed in with. Anyone else on
   the network is refused.
+- **Driver calls only from you.** The deploy server also takes
+  [`call`](/cli/call), [`set`](/cli/set), [`state`](/cli/state),
+  [`replay`](/cli/replay) and [`scenario`](/cli/scenario) requests, only from
+  the signed-in owner. It relays each one, signed, to the one driver instance
+  it names, and the driver's SDK checks the signature before running
+  anything.
 - **Can be switched off.** On a development controller you don't deploy to
   from the CLI, set **Deploy Server Enabled** to Off.
 

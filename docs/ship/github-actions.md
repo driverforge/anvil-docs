@@ -131,10 +131,9 @@ directory between jobs.
 | `args`               | Additional raw flags passed straight through to `driverforge`, for anything not covered above.                                                                                                                             |
 | `github-token`       | Reserved for future use. Release binaries download from public storage, so no token is required today.                                                                                                                     |
 
-To ship after building, set `command: deploy` or `command: sync` instead of
-`build`: [`driverforge deploy`](/cli/deploy) and [`driverforge sync`](/cli/sync) are their
-own commands that build first, so there is no `deploy`/`sync` input on a
-`build`.
+To ship after building, set `command: deploy` instead of `build`:
+[`driverforge deploy`](/cli/deploy) is its own command that builds first, so
+there is no `deploy` input on a `build`.
 
 ## Outputs
 

@@ -39,7 +39,7 @@ real:
 | [Driver checks](/test/checks)            | Code that can't work: a typo'd name, malformed `driver.xml`, a call your minimum OS lacks, a proxy command you don't handle | every `build`, in under a second, reading your source  | nothing                                |
 | [Unit tests](/test/unit-tests)           | Code that does the wrong thing in the scenarios you thought of                                                              | `busted`, with Harness for the driver, on your machine | Lua 5.1 and busted; tests you write    |
 | [Fuzzing](/test/fuzzing)                 | Code that breaks in the scenarios you didn't think of: errors, leaks, commands that go quiet                                | `driverforge fuzz`, under Harness, on your machine     | Lua 5.1 and Harness; no tests to write |
-| [On a controller](/test/on-a-controller) | What only real devices, real networks and the real Director do                                                              | `deploy` or `sync`, then [telemetry](/cli/logs)        | a controller with the Anvil Agent      |
+| [On a controller](/test/on-a-controller) | What only real devices, real networks and the real Director do                                                              | `deploy`; `call`, `set` or `scenario run`; then [telemetry](/cli/logs) | a controller with the Anvil Agent      |
 
 ## Driver checks: does the code make sense?
 

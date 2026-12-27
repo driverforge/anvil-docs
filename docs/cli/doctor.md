@@ -32,7 +32,7 @@ the repairs and asks before writing.
 Two situations, both of which look like the project has quietly stopped
 working:
 
-- **It used to build or sync, and now it doesn't.** A file was moved, an edit
+- **It used to build or deploy, and now it doesn't.** A file was moved, an edit
   was reverted, a merge dropped a hunk.
 - **Someone cloned the repo and it doesn't build for them.** The vendored SDK
   or the entry wiring didn't survive the trip: a `.gitignore` rule, an

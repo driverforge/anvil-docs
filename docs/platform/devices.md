@@ -68,4 +68,4 @@ are being turned away because the quota is full.
 
 - [Anvil Agent](/get-started/anvil-agent): how a controller registers and what the agent does
 - [`driverforge device`](/develop/choosing-a-controller): selecting the deploy target from the CLI
-- [`driverforge deploy`](/cli/deploy) / [`driverforge sync`](/cli/sync): pushing drivers to a controller
+- [`driverforge deploy`](/cli/deploy): pushing drivers to a controller

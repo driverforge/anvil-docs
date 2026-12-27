@@ -57,7 +57,7 @@ the `squishy` build file live alongside it in `src/`.
 | `--no-checks`           | Skip the [driver checks](#driver-checks) the build runs                                                                                                                     |
 | `--warnings-as-errors`  | Fail the build (before packaging) when any warning fires. Recommended for CI, where a warned build must not produce an artifact; see [Warnings](#warnings)                  |
 
-Shipping is its own command now: [`driverforge sync`](/cli/sync) and [`driverforge deploy`](/cli/deploy) each build first, so there is no `build --sync` or `build --deploy`.
+Shipping is its own command now: [`driverforge deploy`](/cli/deploy) builds first, so there is no `build --deploy`.
 
 ## Warnings
 
@@ -86,8 +86,8 @@ to come from the controller's runtime and never warns.
 
 ### Driver checks {#driver-checks}
 
-Every build, including the one [`sync`](/cli/sync), [`deploy`](/cli/deploy) and
-[`run`](/cli/run) start with, checks the driver: its
+Every build, including the one [`deploy`](/cli/deploy) and [`run`](/cli/run)
+start with, checks the driver: its
 [proxies](/test/checks#proxies),
 [OS compatibility](/test/checks#os-compatibility),
 [driver.xml](/test/checks#driverxml) and [names](/test/checks#names).

@@ -119,8 +119,6 @@ The agent hands you the link and code; once you approve, `login` finishes.
 
 ### Commands that would have asked
 
-- [`sync`](/cli/sync) won't escalate to a full deploy on its own. When the change
-  needs one, it stops with `deploy_required`; run it again with `--deploy`.
 - [`doctor`](/cli/doctor) without `--yes` reports the repairs it would make,
   writes nothing, and exits `1`. Run it again with `--yes` to apply them.
 - [`init`](/cli/init) needs every answer as a flag. Run without them, it stops

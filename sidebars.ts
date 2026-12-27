@@ -46,7 +46,7 @@ const sidebars: SidebarsConfig = {
     'develop/templates',
     'develop/versioning',
     'develop/deploy-server',
-    commands('new', 'init', 'build', 'deploy', 'run', 'sync', 'template', 'device', 'org'),
+    commands('new', 'init', 'build', 'deploy', 'run', 'template', 'device', 'org'),
   ],
 
   testSidebar: [
@@ -62,7 +62,19 @@ const sidebars: SidebarsConfig = {
     'test/unit-tests',
     'test/fuzzing',
     'test/on-a-controller',
-    commands('harness', 'fuzz', 'build', 'deploy', 'sync', 'api-versions'),
+    'test/scenarios',
+    'test/device-mocks',
+    commands(
+      'harness',
+      'fuzz',
+      'build',
+      'deploy',
+      'call',
+      'set',
+      'state',
+      'scenario',
+      'api-versions',
+    ),
   ],
 
   debugSidebar: [
@@ -95,7 +107,7 @@ const sidebars: SidebarsConfig = {
       items: ['debug/automatic-capture', 'debug/manual-capture', 'debug/log-forwarding'],
     },
     'debug/troubleshooting',
-    commands('events', 'logs', 'errors', 'get', 'doctor'),
+    commands('events', 'logs', 'errors', 'get', 'replay', 'doctor'),
   ],
 
   shipSidebar: [
@@ -125,6 +137,9 @@ const sidebars: SidebarsConfig = {
         'coding-agents/skills/c4-proxy-validate',
         'coding-agents/skills/c4-review-driver',
         'coding-agents/skills/c4-pr-review',
+        'coding-agents/skills/c4-device-mock',
+        'coding-agents/skills/c4-new-driver',
+        'coding-agents/skills/c4-field-debug',
         'coding-agents/skills/agents',
       ],
     },
@@ -182,6 +197,7 @@ const sidebars: SidebarsConfig = {
           items: [
             'cli/api-versions',
             'cli/build',
+            'cli/call',
             'cli/completion',
             'cli/deploy',
             'cli/device',
@@ -197,9 +213,12 @@ const sidebars: SidebarsConfig = {
             'cli/logs',
             'cli/new',
             'cli/org',
+            'cli/replay',
             { type: 'doc', id: 'cli/run', className: 'menu-coming-soon' },
+            'cli/scenario',
+            'cli/set',
             'cli/skills',
-            'cli/sync',
+            'cli/state',
             'cli/template',
             'cli/upgrade',
             'cli/version',

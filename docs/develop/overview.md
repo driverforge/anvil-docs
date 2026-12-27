@@ -46,7 +46,5 @@ Then:
 - **[`deploy`](/cli/deploy)** builds the driver, sends it to the agent's
   [deploy server](/develop/deploy-server) over your local network, and loads
   it.
-- **[`sync`](/cli/sync)** swaps new Lua into the driver that's already running,
-  without a full reload, for the quickest edit-and-try loop.
 
 Once it's running, [Debug](/debug/overview) covers reading what it did.

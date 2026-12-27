@@ -127,6 +127,6 @@ release job shrink to `driverforge build -c release --version …`.
 - **Driver not at the repo root?** Pass `--project-dir path/to/driver` to
   `driverforge build`; see [`driverforge build`](/cli/build) for the full
   option list.
-- **Shipping** (`driverforge deploy` / `driverforge sync`) needs network reach to the
+- **Shipping** (`driverforge deploy`) needs network reach to the
   target controller, which hosted CI runners won't have; those commands are
   for [dev-loop use](/cli/deploy), not pipelines.

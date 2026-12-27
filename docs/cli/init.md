@@ -71,7 +71,7 @@ project from a template and runs `init` in it.
    (including your versioning scheme), with no secrets in it.
 
 Initialising is also what unlocks version management and the ship commands:
-[`sync`](/cli/sync) and [`deploy`](/cli/deploy) require an initialised project,
+[`deploy`](/cli/deploy) requires an initialised project,
 and `build --increment` needs the versioning scheme recorded here.
 
 ## Review before anything is written

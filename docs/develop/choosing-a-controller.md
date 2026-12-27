@@ -29,8 +29,8 @@ driverforge device select "Living Room"
 Using device: Living Room
 ```
 
-The CLI remembers your choice. From then on [`deploy`](/cli/deploy),
-[`sync`](/cli/sync) and [`upgrade`](/cli/upgrade) act on that controller, and
+The CLI remembers your choice. From then on [`deploy`](/cli/deploy)
+and [`upgrade`](/cli/upgrade) act on that controller, and
 [`logs`](/cli/logs), [`errors`](/cli/errors) and [`events`](/cli/events) read
 from it, until you choose another. Selecting a controller also pins its TLS
 certificate, so later deploys check they're talking to the same controller.

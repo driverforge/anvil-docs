@@ -48,6 +48,16 @@ The drawer opens on the **Logs** tab, since what your code did during the handle
 - **Error** if the event threw (the error type, value, and full stack trace), or **Return Value** if it didn't
 - **Details**, the event's metadata (driver, controller, and the like) plus the raw event JSON
 
+Some events carry more in **Details**:
+
+- An `OnPropertyChanged` event has `context.property`: the property's `name`,
+  and its value `from` before and `to` after. A property whose name looks
+  secret, such as a password or token, shows both values as `[redacted]`.
+- A `SetBindingAddress` event is a connection pointed at a new address with
+  [`driverforge set --connection`](/cli/set).
+- A replayed event has `replayOf`, the trace ID of the event it replays. See
+  [`driverforge replay`](/cli/replay).
+
 Events are shareable: use the link button in the drawer header to copy a URL that opens the same event for whoever you send it to.
 
 ## Histogram

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Authenticate with Driverforge. Sign in once and the CLI stores and refreshes your
 credentials, so the commands that reach the Anvil cloud ([`deploy`](/cli/deploy),
-[`sync`](/cli/sync), [`org`](/cli/org), [`device`](/cli/device),
+[`org`](/cli/org), [`device`](/cli/device),
 [`upgrade`](/cli/upgrade)) work without prompting again.
 
 ## Usage

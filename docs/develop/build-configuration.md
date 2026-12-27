@@ -73,6 +73,35 @@ give it a value for every setting, as above.
 There's no separate default/`debug` file: the default configuration **is**
 `config.lua`, so there's no `--configuration debug`.
 
+## Mock addresses {#mock-addresses}
+
+A configuration can point the driver at a [device mock](/test/device-mocks)
+instead of the real device or service. Write `${mock.<name>.host}` where the
+address goes, naming a mock from the repo's
+[`.driverforge/test.json`](/test/scenarios#test-settings):
+
+```lua title="src/config.mock.lua"
+CONFIG = {}
+CONFIG.C4_CONFIGURATION = "mock"
+CONFIG.API_URL = "http://${mock.vendor.host}:8080"
+CONFIG.POLL_SECONDS = 15
+```
+
+`driverforge build`, `deploy` and `run` fill it in with the address
+the controller reaches the mock at:
+
+- for a mock given by `port`, your machine's address on the route to the
+  selected controller;
+- for a mock given by `url`, the host of that URL.
+
+The value is filled in for the build only, so the source file is never
+changed and the committed file is the same for everyone. A placeholder naming
+a mock that isn't in `test.json` fails the build with `invalid_config`.
+
+`config.<name>.lua` replaces `config.lua` whole, so the mock configuration is
+a full copy of `config.lua` with only the address changed. When you add a
+setting to `config.lua`, add it to `config.mock.lua` too.
+
 ## Everything is committed and safe to commit
 
 `config.lua` and its overrides are committed, real files: nothing is generated
@@ -123,8 +152,7 @@ name, so one flagless command produces the right artifact:
 
 With that entry, `driverforge build -c release` alone produces an encrypted
 `my-driver.c4z`: no remembering `--encrypt` for the build that matters most.
-The defaults also apply when [`sync`](/cli/sync) or [`deploy`](/cli/deploy)
-build that configuration, so shipping produces the same artifact as building.
+The defaults also apply when [`deploy`](/cli/deploy) builds that configuration, so shipping produces the same artifact as building.
 
 **Precedence: flag → project config → authored source.** Explicit flags always
 win: `--encrypt=false` overrides `"encrypt": true`, and `--no-suffix=false`

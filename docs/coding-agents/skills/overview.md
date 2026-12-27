@@ -44,18 +44,21 @@ The skills cover the routine. For anything they don't, point your agent at
 
 ## The skills
 
-The `driverforge` CLI ships five skills. Install them with
+The `driverforge` CLI ships eight skills. Install them with
 [`driverforge skills install`](/cli/skills#skills-install), and your agent
 loads each one when the task calls for it. You can also ask for one by name:
 "review this PR with c4-pr-review".
 
 | Skill                                                          | Use it to                                                              | It runs                                                     |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [`c4-controller`](/coding-agents/skills/c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry | `deploy`, `events`, `logs`, `errors`                        |
+| [`c4-controller`](/coding-agents/skills/c4-controller)         | Develop and debug a driver on a real controller, reading its telemetry | `deploy`, `call`, `set`, `state`, `scenario`, `events`, `logs`, `errors` |
 | [`c4-unit-test`](/coding-agents/skills/c4-unit-test)           | Write and run fast unit tests, with Harness answering the C4 calls     | `harness install`, `busted`                                 |
 | [`c4-proxy-validate`](/coding-agents/skills/c4-proxy-validate) | Check the driver against each proxy's spec and its oldest supported OS | `build --dry-run`, `fuzz`                                   |
 | [`c4-review-driver`](/coding-agents/skills/c4-review-driver)   | Review a whole driver before a release                                 | `build --dry-run`, `fuzz`, the repo's tests and linters     |
 | [`c4-pr-review`](/coding-agents/skills/c4-pr-review)           | Review one pull request and post findings on it                        | `build --dry-run`, `fuzz`, the repo's tests, `gh` or `glab` |
+| [`c4-device-mock`](/coding-agents/skills/c4-device-mock) | Build a mock of the device or service the driver talks to | the mock, `scenario run` |
+| [`c4-new-driver`](/coding-agents/skills/c4-new-driver) | Build a new driver from a spec to a green pull request | `new`, `build`, `fuzz`, `deploy`, `scenario run` |
+| [`c4-field-debug`](/coding-agents/skills/c4-field-debug) | Fix an error reported in Anvil and confirm it on the next version | `get`, `replay`, `call`, `deploy`, `errors` |
 
 The skills work together. `c4-proxy-validate` adds a unit test for each fix
 with `c4-unit-test`, the reviews run the same checks the validation does, and

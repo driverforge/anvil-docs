@@ -52,6 +52,11 @@ automatically refreshes them so they load the new UI. Use
 | `--select`              | Re-select the target controller before deploying                             |
 | `--configuration`, `-c` | Build configuration to build and deploy                                      |
 | `--refresh-navigators`  | Refresh navigators even when `driver.xml` is unchanged                       |
+| `--force`               | Deploy even when the controller doesn't meet the driver's minimum OS         |
+| `--location`            | On a first deploy, the room to add the driver to (its name, path or id)      |
+| `--name`                | On a first deploy, the installed driver's name. Default: `driver.xml`'s name |
+| `--properties`          | On a first deploy, the properties to set, as a JSON object                   |
+| `--no-checks`           | Skip the [driver checks](/cli/build#driver-checks) the build runs             |
 
 ## Output
 
@@ -72,19 +77,18 @@ In a terminal the output is for reading. Under a [coding agent](/coding-agents/a
 </TabItem>
 <TabItem value="structured" label="Structured">
 
-Progress is abbreviated: the build's own steps come first. `state` is `confirmed` once the driver restarts; `confirmed_with_errors` when its init handler threw (`report_url` links to the error); `unconfirmed` when the controller didn't report back in time.
+Progress is abbreviated: the build's own steps come first. `state` is `confirmed` once the driver restarts; `confirmed_with_errors` when its init handler threw (`report_url` links to the error); `unconfirmed` when the controller didn't report back in time. `instances` lists the device IDs of the driver's instances in the project: pass one as `--driver-id` to [`call`](/cli/call), [`set`](/cli/set) or [`state`](/cli/state).
 
 stdout:
 
 ```json
 {
-  "action": "deploy",
-  "reason": null,
   "build": {
     "driver": "poolpump",
     "configuration": "default",
     "version": "20261105.2",
     "artifact": "dist/poolpump.c4z",
+    "dry_run": false,
     "encrypted": false,
     "unpacked": null,
     "sourcemap": null,
@@ -96,6 +100,7 @@ stdout:
   },
   "state": "confirmed",
   "version": "20261105.2",
+  "instances": [42],
   "report_url": null,
   "warnings": []
 }
@@ -141,10 +146,27 @@ driverforge deploy --refresh-navigators
 ## First deploy
 
 The first time you deploy a new driver, it doesn't exist in the controller's
-project yet, so the CLI walks you through adding it. It guides you through
-choosing where in the project to create the device, naming it, and setting any
-property values the driver needs, then finishes the deploy. Every deploy after
-that updates the driver in place automatically.
+project yet, so the CLI adds it. In a terminal it walks you through choosing
+where in the project to create the device, naming it, and setting any property
+values the driver needs, then finishes the deploy. Every deploy after that
+updates the driver in place automatically.
+
+Pass `--location` and the first deploy needs no prompts. `--name` and
+`--properties` are optional:
+
+```bash
+driverforge deploy --location "Plant Room" --name "Pool Pump" \
+  --properties '{"Poll Interval": 30, "Volume Limit": "80", "Enabled": true}'
+```
+
+`--properties` takes a JSON object of property names to values. A value can be
+a string, a number or a boolean, and each is checked against `driver.xml`: its
+type, its list of values, and its range.
+
+Under a [coding agent](/coding-agents/agent-mode), or with
+`DRIVERFORGE_OUTPUT=json`, there are no prompts: a first deploy without
+`--location` fails with `input_required` and lists the project's rooms in
+`details.locations`, so the agent can choose one and deploy again.
 
 Prefer to set it up by hand? Add the driver to a room once in Composer Pro and
 run `driverforge deploy` again; the CLI picks up from there.
@@ -162,6 +184,11 @@ driverforge logs --version 2026110502
   [agent docs](/get-started/anvil-agent).
 - **Agent out of date**: the agent on the controller is too old to accept a
   deploy. Update it with the [`driverforge upgrade`](/cli/upgrade) picker.
+- **`input_required` on a first deploy**: pass `--location` with one of the
+  rooms in `details.locations`.
+- **`usage_error` from `--properties`**: the value isn't a JSON object, a
+  property doesn't exist or can't be set, or a value isn't allowed by
+  `driver.xml`. The error lists the settable properties.
 - **Deploy failed**: the controller rejected the driver or it errored on init.
   When the agent captures an Anvil error report, the CLI prints a link to it.
 

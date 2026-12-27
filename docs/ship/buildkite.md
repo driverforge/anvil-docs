@@ -101,10 +101,9 @@ directory between jobs.
 | `args`               | Additional raw flags passed straight through to `driverforge`.                                                                                                                                                             |
 | `cache-dir`          | Per-agent download cache directory (default `~/.cache/driverforge-buildkite`).                                                                                                                                             |
 
-To ship after building, set `command: deploy` or `command: sync` instead of
-`build`. [`driverforge deploy`](/cli/deploy) and [`driverforge sync`](/cli/sync) are their
-own commands that build first, so there is no `deploy`/`sync` property on a
-`build`.
+To ship after building, set `command: deploy` instead of `build`.
+[`driverforge deploy`](/cli/deploy) is its own command that builds first, so
+there is no `deploy` property on a `build`.
 
 ## How it works
 
